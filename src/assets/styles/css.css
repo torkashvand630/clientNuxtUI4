@@ -50,8 +50,8 @@ body {
     min-width: 5px!important;
 
 }
-.dark.darkness .layout-container {
-   /* background-color: var(--ui-color-neutral-800);;*/
+.dark .layout-container {
+    background-color: var(--ui-color-neutral-950);;
 }
 .dark body {
     background-color: var(--ui-color-neutral-900);
@@ -60,7 +60,7 @@ body {
     background-color: var(--ui-color-neutral-950);;
 }
 .layout-container {
-    /*background-color: var(--ui-color-neutral-50);*/
+    background-color: var(--ui-color-neutral-100);
     color: var(--ui-color-neutral-950);
     height: 100dvh;
     /*height: -webkit-fill-available;*/
@@ -211,3 +211,34 @@ affine-edgeless-zoom-toolbar-widget{
     padding: 4 !important;
     height: 26px !important;
 }
+div.autoscroll {
+    overflow: auto;
+    /*margin-inline-end: 0px;*/
+    width:calc(100% + 10px) ;
+    /*padding-inline-end: 10px;*/
+}
+
+div.autoscroll:hover {
+
+    /*overflow: auto;*/
+    /*!*padding-right: 1px;*!*/
+    width: 100%;
+    /*!*margin-inline-end: 10px;*!*/
+    /*padding-inline-end: 20px;*/
+    /*width:calc(100% - 20px) ;*/
+}
+div.autoscroll:hover .autoscrollInto{
+    padding-inline-end: 0px;
+}
+.autoscrollInto {
+    padding-inline-end: 10px;
+    /*width: calc(100% - 30px);*/
+    /*overflow: hidden;*/
+
+}
+/*.chatList:hover {*/
+/*    padding-inline-end: 0px;*/
+/*    !*width: 100%;*!*/
+/*    !*width: calc(100% + 20px);*!*/
+
+/*}*/

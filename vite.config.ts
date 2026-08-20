@@ -28,7 +28,7 @@ export default defineConfig({
         // `@nuxt/ui/vite` already includes `@tailwindcss/vite`,
         // `unplugin-vue-components` and `unplugin-auto-import`.
         ui({
-            colorMode: true,
+            colorMode: false,
             ui: {
                 drawer: {
                     slots: {

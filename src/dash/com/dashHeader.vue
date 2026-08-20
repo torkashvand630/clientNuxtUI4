@@ -19,7 +19,7 @@ const barsIcon = piIcon('bars');
     <UButton class="DrawerBtn rounded-full" variant="ghost" color="neutral" :icon="barsIcon"
              :aria-label="'menu'" @click="dashStore.Drawer=!dashStore.Drawer" />
 
-    <div>
+    <div style="display: flex">
       <config-btn />
       <select-lang/>
     </div>

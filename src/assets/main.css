@@ -29,6 +29,9 @@
   --ui-secondary: var(--ui-color-neutral-950);
 }
 .text-default{
+  color:  var(--color-neutral-500)!important;
+}
+.dark .text-default{
   color:  var(--color-neutral-400)!important;
 }
 html,

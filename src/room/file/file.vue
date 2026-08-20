@@ -4,14 +4,22 @@
       <span>file</span>
       <pod-menu :pod="pod" :zone="zone" />
     </div>
-    <div class="boxBody !p-1" style="align-items: center">
+    <div class="boxBody !p-1 filePanel" >
+
+
+
       <div style="max-width: 100%;width: 600px;margin-top: 10px;height: 35px">
         <UTabs v-model="tabValue" :items="options" :content="false" class="w-full" />
       </div>
-      <div style="max-width: 100%;width: 600px;margin-top: 20px;overflow: hidden ">
-        <upload v-if="fileStore.tab.value=='upload' && us.perm.file" />
-        <list v-if="fileStore.tab.value=='list'" />
+      <div class="autoscroll pod-scroll"  >
+        <div class="autoscrollInto">
+          <div style="max-width: 100%;width:600px;margin-top: 5px">
+            <upload v-if="fileStore.tab.value=='upload' && us.perm.file" />
+            <list v-if="fileStore.tab.value=='list'" />
+          </div>
+
       </div>
+    </div>
     </div>
   </div>
 </template>

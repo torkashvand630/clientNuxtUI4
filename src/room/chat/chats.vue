@@ -3,27 +3,30 @@
 
 
     <input-form :pod="pod" :zone="zone" />
-    <div class="boxBody" style="padding: 5px 0">
+    <div class="boxBody  " style="padding: 5px 0">
 
-      <div ref="scrollRef" class="chatScroll pod-scroll" @scroll="onScroll">
-        <div v-if="chatStore.isPrivate">
-          <UButton color="neutral" variant="soft" size="sm" type="button" :label="t('returnToPublicChat')" @click="chatService.switchPrivateOrPublic(false )" />
+      <div ref="scrollRef" class="autoscroll pod-scroll" @scroll="onScroll">
+        <div class="autoscrollInto">
+          <div v-if="chatStore.isPrivate">
+            <UButton color="neutral" variant="soft" size="sm" type="button" :label="t('returnToPublicChat')" @click="chatService.switchPrivateOrPublic(false )" />
 
+          </div>
+          <div class="chatList">
+            <template v-for="[a, item] in chatStore.getActiveChats" :key="item.ID">
+              <chat-item v-if="chatStore.pinChatId != a" :item="item" />
+            </template>
+            <chat-item v-if="chatStore.pinChat && !chatStore.isPrivate " :item="chatStore.pinChat" />
+          </div>
+          <UButton
+              v-show="showScrollTop"
+              class="chatScrollTop rounded-full"
+              color="primary"
+              :icon="piIcon('arrow-up')"
+              aria-label="scroll to top"
+              @click="scrollToTop"
+          />
         </div>
-        <div class="chatList">
-          <template v-for="[a, item] in chatStore.getActiveChats" :key="item.ID">
-            <chat-item v-if="chatStore.pinChatId != a" :item="item" />
-          </template>
-          <chat-item v-if="chatStore.pinChat && !chatStore.isPrivate " :item="chatStore.pinChat" />
-        </div>
-        <UButton
-            v-show="showScrollTop"
-            class="chatScrollTop rounded-full"
-            color="primary"
-            :icon="piIcon('arrow-up')"
-            aria-label="scroll to top"
-            @click="scrollToTop"
-        />
+
       </div>
     </div>
   </div>
@@ -88,6 +91,7 @@ onUnmounted(() => {
 
 
 <style >
+
 .chatList{
   display: flex;
   flex-direction: column-reverse;
@@ -127,11 +131,16 @@ onUnmounted(() => {
 }*/
 
 .dark .chat {
-  background-color: var(--ui-color-neutral-700) !important;
-  color: #ffffff;
+/*  background-color: var(--ui-color-neutral-700) !important;*/
+  /*opacity: 0.7;*/
+
+}
+.chatText{
+  opacity: 0.7;
+  padding-inline-start: 10px;
 }
 .dark.darkness .chat {
-  background-color: var(--ui-color-neutral-800) !important;
+ /* background-color: var(--ui-color-neutral-800) !important;*/
 }
 /*.dark .chatItem{
   border-bottom: 1px solid var(--ui-color-neutral-900);
@@ -147,8 +156,8 @@ html[dir='rtl'] .myChatItem {
   direction: ltr !important;
 }
 .chatItem {
-  padding: 7px 0;
-  margin: 0 7px;
+  padding: 5px 0;
+
 /*  border-bottom: 1px solid var(--ui-color-neutral-200);*/
 }
 .chatPinItem{
@@ -156,20 +165,25 @@ html[dir='rtl'] .myChatItem {
 
 }
 .chat {
-  padding: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0px;
+  padding-left: 5px;
   padding-inline-start: 5px;
-  padding-inline-end: 12px;
+  //padding-inline-end: 12px;
   border-radius: 5px;
-  background-color: var(--ui-color-neutral-100);
+/*  background-color: var(--ui-color-neutral-100);*/
   width: fit-content;
 
 }
 
 .chatReply {
-  padding: 7px;
+  padding: 2px 7px;
   border-radius: 4px;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   border: 1px solid #4d4848;
+  opacity: 0.6;
 }
 
 .chatUserName {
@@ -178,12 +192,20 @@ html[dir='rtl'] .myChatItem {
   opacity: 0.7;
   cursor: pointer;
   padding-top: 3px;
+  color: var(--ui-primary);
 }
 html[dir='rtl'] .chatUserName {
   padding-top: 0px!important;
 }
 
+html[dir='rtl'] .chatItem {
+  margin-left: 0!important;
+  margin-right: 6px;
+}
+html[dir='rtl'] .chat {
+ padding-left: 2!important;
 
+}
 .chat button {
   height: 20px;
 }

@@ -26,7 +26,7 @@
   }
 
   :root {
-    --app-bg: #f1f5f9;
+    /*--app-bg: #f1f5f9;*/
     --app-surface: #ffffff;
     --app-surface-2: #f8fafc;
     --app-border: #e2e8f0;
@@ -44,7 +44,7 @@
   }
 
   :root.dark {
-    --app-bg: #0b0f19;
+    /*--app-bg: #0b0f19;*/
     --app-surface: #151b28;
     --app-surface-2: #1b2231;
     --app-border: #29323f;
@@ -58,7 +58,7 @@
     color-scheme: dark;
   }
 :root.dark.darkness {
-  --app-bg: #0b0f19;
+  /*--app-bg: #0b0f19;*/
   --app-surface: #151b28;
   --app-surface-2: #1b2231;
   --app-border: #29323f;
@@ -71,22 +71,22 @@
   color-scheme: dark;
 }
   /* Colour transitions make the theme switch feel deliberate rather than jarring. */
-  /*body,*/
-  /*.surface-panel {*/
-  /*  transition:*/
-  /*    background-color 180ms ease,*/
-  /*    color 180ms ease,*/
-  /*    border-color 180ms ease;*/
-  /*}*/
+/*  body,
+  .surface-panel {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
 
-  /*@media (prefers-reduced-motion: reduce) {*/
-  /*  *,*/
-  /*  *::before,*/
-  /*  *::after {*/
-  /*    animation-duration: 0.01ms !important;*/
-  /*    transition-duration: 0.01ms !important;*/
-  /*  }*/
-  /*}*/
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }*/
 
 
 

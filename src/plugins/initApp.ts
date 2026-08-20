@@ -1,4 +1,4 @@
-//import { UserInfo } from 'src/dash/UserInfo';
+import { UserInfo } from 'src/dash/UserInfo';
 
 
 import urlParser from 'src/plugins/urlParser.js';
@@ -9,7 +9,7 @@ import { api, setApi } from '../boot/axios';
 
 import appData from 'src/plugins/appData';
 
-//import {useDashUserStore} from "src/dash/stores/dashUser.ts";
+import {useDashUserStore} from "src/dash/stores/dashUser.ts";
 
 
 
@@ -48,13 +48,13 @@ const initApp = {
         return;
       }
 
-      // const user: UserInfo = Object.assign(new UserInfo(), data);
-      // if (user && user.Status === 'ok') {
-      //   // const localStore = useLocalStore()
-      //   const userStore = useDashUserStore();
-      //
-      //   userStore.user = user;
-      // }
+      const user: UserInfo = Object.assign(new UserInfo(), data);
+      if (user && user.Status === 'ok') {
+        // const localStore = useLocalStore()
+        const userStore = useDashUserStore();
+
+        userStore.user = user;
+      }
     } else {
 
     }
@@ -216,6 +216,8 @@ const initApp = {
   },
 
   setDarkMode(idDark: boolean) {
+    console.error(' init setDarkMode' , idDark);
+   // return;
     if (idDark) {
       localStorage.setItem('theme', 'dark_mode');
       // @ts-ignore

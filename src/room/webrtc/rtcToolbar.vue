@@ -14,6 +14,7 @@
 
       <div  >
         <UDropdownMenu
+            :modal="false"
             :items="menuItems"
             @update:open="onMenuOpen"
             :content="{ side: ls.topBarInBottom ? 'top' : 'bottom', align: 'start', sideOffset: 6 }"
@@ -36,7 +37,7 @@
               <span style="padding-inline-start: 10px;margin-bottom: 10px" >Hide participants with no video</span>
             </div>
             <div v-if="appData.config.AllowWebrtcConfig" class="p-2">
-              <UButton color="neutral" :icon="piIcon('sliders-h')" @click="settingsClick" :label="t('settings')" class="!text-xs" />
+              <UButton color="neutral"  variant="outline" :icon="piIcon('sliders-h')" @click="settingsClick" :label="t('settings')" class="!text-xs" />
             </div>
           </template>
         </UDropdownMenu>

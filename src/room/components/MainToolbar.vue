@@ -21,8 +21,8 @@ import StageMenuBtn from "@/room/components/stageMenuBtn.vue";
 //import Config from "@/room/components/config.vue";
 const { meeting, attendees, chat, layout, leave, endMeeting } = useRoom()
 
-const isDark = useDark()
-const toggleDark = useToggle(isDark)
+// const isDark = useDark()
+// const toggleDark = useToggle(isDark)
 
 //const layout = useLayoutStore();
 const { isCompact, isMobile } = useViewport();
@@ -192,15 +192,15 @@ const statusItems = computed<DropdownMenuItem[][]>(() => [
         >
         </UButton>
       </UDropdownMenu>
-      <UButton
-          color="neutral"
-          size="md"
-          variant="outline"
-          :label="isCompact ? undefined : 'Add to Side'"
-          @click="toggleDark()"
-      >
-        <HugeiconsIcon :icon="CloudUploadIcon" :size="20"   />
-      </UButton>
+<!--      <UButton-->
+<!--          color="neutral"-->
+<!--          size="md"-->
+<!--          variant="outline"-->
+<!--          :label="isCompact ? undefined : 'Add to Side'"-->
+<!--          @click="toggleDark()"-->
+<!--      >-->
+<!--        <HugeiconsIcon :icon="CloudUploadIcon" :size="20"   />-->
+<!--      </UButton>-->
       <HugeiconsIcon :icon="CloudUploadIcon" :size="24" color="currentColor" :strokeWidth="1.5" />
       <HugeiconsIcon :icon="CloudUploadIcon" :size="22"   />
       jjj

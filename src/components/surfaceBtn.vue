@@ -2,6 +2,7 @@
 import {useUiLayout} from "src/stores/useUiLayout.js";
 import {HugeiconsIcon} from "@hugeicons/vue";
 import {ColorsIcon} from "src/ui/icons";
+import IconColor from "@/assets/icon/iconColor.vue";
 
 const {
   primaryColors,
@@ -21,7 +22,8 @@ const {
 <template>
   <UPopover :content="{ align: 'end', sideOffset: 4 }">
     <UButton color="neutral" variant="ghost"  size="sm" aria-label="theme colors">
-      <HugeiconsIcon :icon="ColorsIcon" :size="18" />
+<!--      <HugeiconsIcon :icon="ColorsIcon" :size="18" />-->
+      <icon-color/>
     </UButton>
 
     <template #content>

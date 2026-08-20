@@ -24,7 +24,7 @@
               class="w-full"
           />
 
-          <div>
+          <div class="mt-5">
             <USwitch
                 v-model="model.UserNeedPass"
                 :label="t('userPassNeed')"

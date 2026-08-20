@@ -44,7 +44,7 @@ function SelectFile(row : any) {
 </script>
 
 <template>
-  <div class="fileListScroll pod-scroll">
+  <div class="">
     <UTable :data="rows" :columns="columns" :ui="{ base: 'min-w-full' }">
       <template #select-cell="{ row }">
         <UButton size="sm" variant="ghost" :icon="piIcon('pen-to-square')" @click="SelectFile(row.original)" class="rounded-full" />
@@ -76,10 +76,22 @@ function SelectFile(row : any) {
   </div>
 </template>
 
-<style scoped>
+<style >
 .fileListScroll {
   width: 100%;
   height: 100%;
   overflow: auto;
+}
+.filePanel td{
+  min-width: 20px!important;
+  padding: 7px!important;
+  max-width: 80px;
+  overflow: hidden;
+}
+.filePanel th{
+  min-width: 20px!important;
+  padding: 7px!important;
+  max-width: 80px;
+  overflow: hidden;
 }
 </style>

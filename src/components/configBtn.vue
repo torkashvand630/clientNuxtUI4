@@ -11,9 +11,11 @@ const { primaryColors, surfaces, primary, surface, isDarkMode, updateColors ,
   toggleDarkness , setDarkness} = useUiLayout();
 
 onMounted(() => {
+
   let storageTheme = localStorage.getItem('theme');
   if (!storageTheme || storageTheme == '') {
     initApp.setDarkMode(true);
+    setDarkMode(true);
 
   }else {
     if ( storageTheme === 'dark_mode' && !isDarkMode) {
@@ -26,8 +28,10 @@ onMounted(() => {
     }
     if(storageTheme === 'dark_mode'){
       initApp.setDarkMode(true);
+      //setDarkMode(true);
     }else {
       initApp.setDarkMode(false);
+      //setDarkMode(false);
     }
   }
 

@@ -5,6 +5,7 @@ export type ThemeName = 'light' | 'dark'
 const STORAGE_KEY = 'whiteboard:theme'
 
 function initialTheme(): ThemeName {
+
   const stored = localStorage.getItem(STORAGE_KEY)
   if (stored === 'light' || stored === 'dark') return stored
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -13,6 +14,7 @@ function initialTheme(): ThemeName {
 const theme = ref<ThemeName>(initialTheme())
 
 function applyTheme(value: ThemeName): void {
+
   const root = document.documentElement
   root.dataset.theme = value
   // Our own whiteboard CSS variables key off this class. The app-wide dark mode

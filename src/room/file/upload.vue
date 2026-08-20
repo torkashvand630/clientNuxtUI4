@@ -1,8 +1,12 @@
 <template>
   <div class="card">
 
-    <p>{{ t('upload_allow_file') }} </p>
-    <p>{{accepted}}</p>
+    <div class="p-2">
+      <p>{{ t('upload_allow_file') }} </p>
+      <p>{{accepted}}</p>
+
+    </div>
+
 
     <UFileUpload
         v-model="file"

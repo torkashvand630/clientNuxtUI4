@@ -77,6 +77,7 @@ export function useUiLayout() {
 	}
 
 	function setDarkMode(value) {
+		console.error("setDarkMode" , value);
 		appState.value.darkMode = value;
 
 		if (value) {
@@ -103,10 +104,12 @@ export function useUiLayout() {
 	}
 
 	function toggleDarkness() {
+
 		setDarkness(!appState.value.darkness);
 	}
 
 	function setDarkness(v) {
+
 		localStorage.setItem("darkness", v);
 		appState.value.darkness = v;
 		const htmlElement = document.getElementsByTagName("html")[0];

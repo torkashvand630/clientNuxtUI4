@@ -10,7 +10,7 @@ const routes: RouteRecordRaw[] = [
 
   {
     path: '/room/:id',
-    component: () => import('src/room/basePage.vue'),
+    component: () => import('src/room/basecPage2.vue'),
     meta: { auth: 'not important' },
   },
   {

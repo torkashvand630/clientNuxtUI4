@@ -37,7 +37,7 @@ function joinByNewUser() {
   <div class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-[100vw] overflow-hidden joinPage">
     <div class="flex flex-col items-center justify-center">
       <div style="border-radius: 56px; padding: 0.3rem;">
-        <div class="w-full flex flex-col bg-surface-0 dark:bg-surface-900 py-5 px-8 sm:px-20"
+        <div class="w-full flex flex-col joinPanel py-5 px-8 sm:px-20"
              style="border-radius: 12px;min-height: 500px;min-width: 400px;justify-content: center">
           <div class="text-center mb-8">
 
@@ -115,4 +115,13 @@ function joinByNewUser() {
 </template>
 
 <style scoped>
+.joinPanel{
+  background-color: var(--ui-color-neutral-200);
+}
+.dark .joinPanel{
+  background-color: var(--ui-color-neutral-800);
+}
+.dark.darkness .joinPanel{
+  background-color: var(--ui-color-neutral-900);
+}
 </style>

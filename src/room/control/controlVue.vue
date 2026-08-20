@@ -2,17 +2,20 @@
   <div style="display: flex;gap: 18px;padding: 12px;flex-direction: column">
     <p>{{ t('logout_message') }}</p>
 
-    <UButton color="neutral" variant="soft" size="sm" :icon="piIcon('sign-out')" :label="t('leave_meet')" @click="control.logoutBtnClick" class="rounded-full" />
+    <UButton color="neutral" variant="soft" size="sm" :icon="piIcon('sign-out')" :label="t('leave_meet')" @click="control.logoutBtnClick"   />
     <div v-if="useUsersStore().me.role && appData.config.demo_meet_id != appData.meet.ID" style="display: flex; flex-direction: column;gap: 14px; margin-top: 15px">
       <p>{{ t('end_meet_message') }}</p>
 
-      <UButton size="sm" color="neutral" :label="t('end_meet')" @click="control.endMeetBtnClick" />
+      <UButton size="sm" color="neutral" variant="soft" :label="t('end_meet')" @click="control.endMeetBtnClick" />
       <div v-if="controlStore.endMeetConfirm" style="display: flex; flex-direction: column;gap: 24px; margin-top: 15px">
+        <UAlert
+            color="error"
+            :title=" t('end_meet_prompt')"
+            :description="t('end_meet_prompt2') "
+            class="rounded-none"
+        />
 
-        <UAlert color="error">{{ t('end_meet_prompt') }}</UAlert>
-        <p>{{ t('end_meet_prompt2') }}</p>
-
-        <UButton color="warning" size="sm" :label="t('I_am_sure')" @click="control.endMeetConfirmBtnClick()" />
+        <UButton color="warning" size="sm" variant="soft" :label="t('I_am_sure')" @click="control.endMeetConfirmBtnClick()" />
       </div>
     </div>
   </div>

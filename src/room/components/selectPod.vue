@@ -15,6 +15,7 @@ import quiz from "src/room/quiz/quiz.vue"
 import diagramCom from "../diagram/diagramCom.vue";
 import playerComponent from "../player/playerComponent.vue";
 import screenShare from "src/room/panelManager/screenShare.vue"
+import ChatPod from "@/room/components/chat/ChatPod.vue";
 
 const props = defineProps<{
   pod: PodInstance;
@@ -36,7 +37,7 @@ const podComponents: Record<PodType, Component> = {
   attendees: users,
   officeLibre: officeFile,
   diagram: diagramCom,
-  officeOnly: EmptyPodPanel,
+  officeOnly: ChatPod,
   screen: screenShare,
   player: playerComponent,
 }
