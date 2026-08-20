@@ -1,3 +1,6 @@
+import {useLocalStorage} from "@vueuse/core";
+import {useLocalStore} from "@/stores/localStore.ts";
+
 /** hh:mm:ss / mm:ss elapsed clock */
 export function formatDuration(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000))
@@ -12,7 +15,18 @@ export function formatDuration(ms: number): string {
 export function formatTime(ts: number): string {
   return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
 }
+export function formatTime2(ts: bigint , ): string {
+  const localStore = useLocalStore();
 
+  const myNumber = Number(ts);
+
+  var d = new Date(0);
+  d.setUTCSeconds(myNumber);
+  if (localStore.current.name == 'fa') return d.toLocaleDateString('fa-IR-u-nu-latn') + ' ' + d.getHours() + ':' + d.getMinutes();
+  //if (localName == 'ar') return d.toLocaleDateString('ar-EG-u-nu-latn') + ' ' + d.getHours() + ':' + d.getMinutes();
+  return d.toLocaleDateString('EN-u-nu-latn') + ' ' + d.getHours() + ':' + d.getMinutes();
+  //return  d.toLocaleDateString('fa-IR-u-nu-latn', { hour: '2-digit', minute: '2-digit' })
+}
 export function formatDateTime(ts: number): string {
   return new Date(ts).toLocaleString(undefined, {
     month: 'short',

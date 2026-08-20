@@ -26,6 +26,7 @@
             <span @click="userManager.userClick(props.item.UserId || '')"
                   class="chatUserName">{{ props.item.UserName }}
             </span>
+            <time v-if="chatStore.timestampsVisible" class="text-[11px] text-dimmed chatTime">{{ formatTime2(props.item.InsertTime) }}</time>
           </span>
           <div v-if="props.item.IsReply" class="chatReply">
             {{ props.item.ReplyText }}
@@ -37,12 +38,12 @@
                     class="!text-xs !font-thin !p-0 !px-0.5"></UBadge>
             <p class="chatText"> {{ props.item?.Text }}</p>
           </div>
-
+          <reaction-panel v-if="chatStore.reactionList.get(props.item.ID)" :item="props.item" style="padding-inline-start: 9px" />
         </div>
       </div>
 
 
-      <reaction-panel v-if="chatStore.reactionList.get(props.item.ID)" :item="props.item"/>
+
 
     </div>
   </div>
@@ -61,6 +62,7 @@ import ReactionPanel from "src/room/chat/reactionPanel.vue";
 import {create, fromBinary, toBinary, toJson} from "@bufbuild/protobuf";
 import {LogoutSquare01Icon} from "@hugeicons/core-free-icons";
 import {HugeiconsIcon} from "@hugeicons/vue";
+import {formatTime2} from "@/room/utils/format.ts";
 
 const chatStore = useChatStore();
 const t = useLocalStore().get;

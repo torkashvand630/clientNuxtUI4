@@ -15,7 +15,7 @@ export const useChatStore = defineStore('chat', {
       replyText: '',
       scrollAreaRef: {},
       tab: 'reply',
-
+      timestampsVisible:true,
       //chatList: { [key: string]: Chat } | null
       isPrivate:false,
       toUserId: '' as string,

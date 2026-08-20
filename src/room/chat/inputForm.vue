@@ -1,8 +1,26 @@
 <template>
   <form v-if="!us.me.IsRecorder"  @submit.prevent="submit">
     <div class="boxHeader"   >
+
       <div class="chatField">
+        <UPopover>
+          <UButton icon="i-lucide-smile" size="xs" variant="ghost" color="neutral" aria-label="Insert emoji" />
+          <template #content>
+            <div class="flex flex-wrap gap-0.5 p-1.5" style="max-width: 12rem">
+              <button
+                  v-for="emoji in REACTION_PALETTE"
+                  :key="emoji"
+                  type="button"
+                  class="rounded p-1 text-base leading-none hover:bg-elevated"
+                  @click="insertEmoji(emoji)"
+              >
+                {{ emoji }}
+              </button>
+            </div>
+          </template>
+        </UPopover>
         <UInput
+            ref="myRef"
             v-if="us.perm.chat"
             variant="soft"
             v-model="chatStore.inputText"
@@ -55,6 +73,7 @@ import IconArrow from "@/assets/icon/iconArrow.vue";
 import {useLayoutMStore} from "@/room/stores/layout.store.ts";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import PodMenu from "@/room/components/podMenu.vue";
+import {REACTION_PALETTE} from "@/room/types";
 const layout = useLayoutMStore();
 const props = defineProps<{
   pod: PodInstance;
@@ -73,6 +92,11 @@ function forceShowChatPanel() {
   ls.chatForceMobileShow=!ls.chatForceMobileShow;
   ls.sidebarChatShow = false;
   ls.drawer=false;
+}
+
+function insertEmoji(emoji: string) {
+  chatStore.inputText = `${chatStore.inputText }${chatStore.inputText .endsWith(' ') || !chatStore.inputText  ? '' : ' '}${emoji} `
+  myRef.value?.textareaRef?.focus()
 }
 
 function buildMenu() {
@@ -181,5 +205,6 @@ onMounted(() => {
   margin: 0;
   height: 100%;
   padding: 0;
+  display: flex;
 }
 </style>

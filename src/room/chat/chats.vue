@@ -209,4 +209,11 @@ html[dir='rtl'] .chat {
 .chat button {
   height: 20px;
 }
+.chatTime{
+  padding-top: 7px;
+}
+html[dir='rtl'] .chatTime {
+  padding-top: 5px!important;
+
+}
 </style>
