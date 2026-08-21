@@ -19,9 +19,6 @@
         <UButton v-if="us.perm.chat" size="sm" variant="ghost" :icon="piIcon('ellipsis-h')" aria-haspopup="true"
                  @click="selectItem( props.item?.ID , $event)" aria-controls="overlay_menu"
                  class="chatItemDropDownIcon"/>
-            <!--        <span @click="userManager.userClick(props.item.UserId || '')">
-                                   <HugeiconsIcon :icon="LogoutSquare01Icon" :size="14" ></HugeiconsIcon>
-                        </span>-->
 
             <span @click="userManager.userClick(props.item.UserId || '')"
                   class="chatUserName">{{ props.item.UserName }}
@@ -60,8 +57,6 @@ import userManager from 'src/room/users/userManager.ts';
 import {useLocalStore} from "src/stores/localStore.ts";
 import ReactionPanel from "src/room/chat/reactionPanel.vue";
 import {create, fromBinary, toBinary, toJson} from "@bufbuild/protobuf";
-import {LogoutSquare01Icon} from "@hugeicons/core-free-icons";
-import {HugeiconsIcon} from "@hugeicons/vue";
 import {formatTime2} from "@/room/utils/format.ts";
 
 const chatStore = useChatStore();

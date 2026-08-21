@@ -29,6 +29,25 @@ export default defineConfig({
         // `unplugin-vue-components` and `unplugin-auto-import`.
         ui({
             colorMode: false,
+            icon: {
+                // Icons come from `@iconify-json/solar`. Scanning the sources for
+                // `i-solar-*` names lets Nuxt UI inline only the glyphs actually
+                // used into the client bundle, so nothing is fetched from the
+                // Iconify API at runtime (important for the offline PWA) and the
+                // 7k-icon collection stays tree-shaken.
+                clientBundle: {
+                    scan: {
+                        // The default globs only cover `.vue/.jsx/.tsx/.md/...`,
+                        // but the icon registries (`src/ui/icons.ts`,
+                        // `src/room/simpleWb/icons.ts`) and option objects such as
+                        // `src/room/types/index.ts` are plain `.ts` — without
+                        // `ts` here those names are never seen and the icons
+                        // silently render blank.
+                        globInclude: ['src/**/*.{vue,ts,tsx,js,jsx}'],
+                        globExclude: ['node_modules', 'dist', 'build', 'coverage', '.*'],
+                    },
+                },
+            },
             ui: {
                 drawer: {
                     slots: {

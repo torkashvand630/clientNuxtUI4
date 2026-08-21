@@ -4,7 +4,7 @@
     <div class="boxHeader" v-if="!us.me.IsRecorder" style="padding: 4px">
       <span>{{ t('users') }} ({{ us.users.size }})</span>
       <UButton v-if="us.me.role" variant="ghost" @click="userSettingClick" class="!p-4">
-        <HugeiconsIcon :icon="Settings02Icon" :size="18"/>
+        <UIcon :name="icons.settingsAlt" class="size-[18px]" />
       </UButton>
 
       <pod-menu :pod="pod" :zone="zone" />
@@ -16,8 +16,8 @@
          :style=" b.role ? 'order:'+ b.JoinTime : 'order:' + (2  * Number(b.JoinTime )) " >
 
             <span>
-                <HugeiconsIcon v-if="!b.raiseHand" :icon="UserIcon" :size="18"
-                               :class=" b.role ? 'text-orange-500 ' : '' "/>
+                <UIcon v-if="!b.raiseHand" :name="icons.user"
+                       :class="['size-[18px]', b.role ? 'text-orange-500' : '']"/>
                  <icon-hand v-else width="18" height="18" style="color: #3b82f6"/>
             </span>
 
@@ -28,7 +28,7 @@
               :ui="{ content: 'w-56' }"
           >
             <span class="userItemDropDownIcon ripple-box">
-                <HugeiconsIcon :icon="MoreHorizontalCircle01Icon" :size="16" class="pc !mt-1 !mx-1"/>
+                <UIcon :name="icons.moreHorizontalCircle" class="pc !mt-1 !mx-1 size-4"/>
             </span>
           </UDropdownMenu>
 
@@ -74,14 +74,12 @@ import type {Participant} from 'src/model/model_pb';
 import {useUserManagerStore} from 'src/room/users/userManagerStore';
 import {useSettingsStore} from 'src/room/settings/settingsStore';
 import {computed, reactive, ref} from 'vue';
-import { piIcon } from "src/ui/icons";
+import { piIcon, icons } from "src/ui/icons";
 import { legacyMenuItems } from "src/ui/menu";
 //import PermissionService from 'src/room/users/permissionService';
 import chatService from "src/room/chat/chatService.ts";
 import IconHand from "src/assets/icon/iconHand.vue";
-import {MoreHorizontalCircle01Icon, Settings02Icon, UserIcon, UserSettings02Icon} from "@hugeicons/core-free-icons";
 //import {PanelType} from "src/model/messaging_pb.ts";
-import {HugeiconsIcon} from "@hugeicons/vue";
 import ShowPermission from "src/room/users/showPermission.vue";
 import UserReactionIcon from "@/room/components/toolbar/userReaction/userReactionIcon.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";

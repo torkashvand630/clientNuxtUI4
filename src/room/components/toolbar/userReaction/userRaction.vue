@@ -4,17 +4,7 @@ import {useLocalStore} from "@/stores/localStore.ts";
 
 import IconHand from "@/assets/icon/iconHand.vue";
 import userReactionService from "@/room/components/toolbar/userReaction/userReactionService.ts";
-import {
-  Coffee02Icon,
-  FavouriteIcon, HelpSquareIcon, Sad01Icon,
-  SmileIcon,
-  SurpriseIcon,
-  Target02Icon, ThumbsUpIcon,
-  Tongue01Icon,
-  Touch07Icon,
-  TulipIcon
-} from "@hugeicons/core-free-icons";
-import {HugeiconsIcon} from "@hugeicons/vue";
+import { reactionIcons, reactionIds } from "@/ui/icons";
 import {useUsersStore} from "@/room/users/usersStore.ts";
 
 
@@ -41,36 +31,14 @@ const send=(reaction: number)=>{
 
     <template #content>
       <div class="userReactionPanel">
-        <UButton variant="ghost" color="neutral" @click="send(1)">
-          <HugeiconsIcon :icon="SmileIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(2)">
-          <HugeiconsIcon :icon="FavouriteIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(3)">
-          <HugeiconsIcon :icon="Touch07Icon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(4)">
-          <HugeiconsIcon :icon="ThumbsUpIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(5)">
-          <HugeiconsIcon :icon="TulipIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(6)">
-          <HugeiconsIcon :icon="Target02Icon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(7)">
-          <HugeiconsIcon :icon="SurpriseIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(8)">
-          <HugeiconsIcon :icon="Sad01Icon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(9)">
-          <HugeiconsIcon :icon="HelpSquareIcon"/>
-        </UButton>
-        <UButton variant="ghost" color="neutral" @click="send(10)">
-          <HugeiconsIcon :icon="Coffee02Icon"/>
-        </UButton>
+        <UButton
+            v-for="id in reactionIds"
+            :key="id"
+            variant="ghost"
+            color="neutral"
+            :icon="reactionIcons[id]"
+            @click="send(id)"
+        />
       </div>
     </template>
   </UPopover>

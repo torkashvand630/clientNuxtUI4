@@ -79,8 +79,6 @@ import IconMic from "src/assets/icon/iconMic.vue";
 
 import {useJoinStore} from "src/room/join/joinStore.ts";
 import {useLayoutStore} from "src/room/layout/layoutStore.ts";
-import {LogoutSquare01Icon} from "@hugeicons/core-free-icons";
-import {HugeiconsIcon} from "@hugeicons/vue";
 
 const CheckIcon = piIcon('check', 12);
 const TimesIcon = piIcon('times', 12);

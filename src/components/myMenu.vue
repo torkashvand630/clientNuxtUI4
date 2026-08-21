@@ -14,17 +14,9 @@
 
 <script setup>
 import { computed, ref } from "vue";
-import {
-  hugeIcon,
-  InboxIcon,
-  Logout01Icon,
-  MoreVerticalIcon,
-  PlusSignIcon,
-  Search01Icon,
-  Settings02Icon,
-} from "src/ui/icons";
+import { icons } from "src/ui/icons";
 
-const moreIcon = hugeIcon(MoreVerticalIcon);
+const moreIcon = icons.moreVertical;
 const endLabel = "raise_hand";
 
 const itemClick = (event) => {
@@ -43,14 +35,14 @@ const cities = ref([
 const items = computed(() => [
   [
     { label: 'Documents', type: 'label' },
-    { label: 'New', icon: hugeIcon(PlusSignIcon), kbds: ['meta', 'N'], onSelect: itemClick },
-    { label: 'Search', icon: hugeIcon(Search01Icon), kbds: ['meta', 'S'], onSelect: itemClick },
+    { label: 'New', icon: icons.plus, kbds: ['meta', 'N'], onSelect: itemClick },
+    { label: 'Search', icon: icons.search, kbds: ['meta', 'S'], onSelect: itemClick },
   ],
   [
     { label: 'Profile', type: 'label' },
-    { label: 'Settings', icon: hugeIcon(Settings02Icon), kbds: ['meta', 'O'], onSelect: itemClick },
-    { label: 'Messages', icon: hugeIcon(InboxIcon), badge: 2, onSelect: itemClick },
-    { label: 'Logout', icon: hugeIcon(Logout01Icon), kbds: ['meta', 'Q'], onSelect: itemClick },
+    { label: 'Settings', icon: icons.settingsAlt, kbds: ['meta', 'O'], onSelect: itemClick },
+    { label: 'Messages', icon: icons.inbox, badge: 2, onSelect: itemClick },
+    { label: 'Logout', icon: icons.logout, kbds: ['meta', 'Q'], onSelect: itemClick },
   ],
 ]);
 </script>

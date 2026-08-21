@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ToolButton from './ToolButton.vue'
-import type { IconArray } from '@hugeicons/vue'
 import { FitScreenIcon, ZoomInIcon, ZoomOutIcon } from '../icons.ts'
 
 const props = defineProps<{ zoom: number }>()
@@ -19,7 +18,7 @@ const percent = computed(() => `${Math.round(props.zoom * 100)}%`)
 <template>
   <div class="zoom-controls surface-panel" role="group" aria-label="Zoom">
     <ToolButton
-      :icon="ZoomOutIcon as IconArray"
+      :icon="ZoomOutIcon"
       label="Zoom out"
       shortcut="Ctrl+-"
       @click="emit('zoomOut')"
@@ -34,13 +33,13 @@ const percent = computed(() => `${Math.round(props.zoom * 100)}%`)
       {{ percent }}
     </button>
     <ToolButton
-      :icon="ZoomInIcon as IconArray"
+      :icon="ZoomInIcon"
       label="Zoom in"
       shortcut="Ctrl+="
       @click="emit('zoomIn')"
     />
     <span class="zoom-divider" aria-hidden="true" />
-    <ToolButton :icon="FitScreenIcon as IconArray" label="Zoom to fit" @click="emit('fit')" />
+    <ToolButton :icon="FitScreenIcon" label="Zoom to fit" @click="emit('fit')" />
   </div>
 </template>
 

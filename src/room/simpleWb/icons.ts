@@ -1,43 +1,59 @@
 /**
- * Single place where Hugeicons are pulled in.
+ * Whiteboard icon names (Solar, via `@iconify-json/solar`).
  *
- * Importing each icon from its own entry point (rather than the barrel) keeps
- * the bundle to just the glyphs we use — the free set has thousands.
+ * These used to be raw HugeIcons data objects imported one entry point at a
+ * time to keep the bundle small. With an Iconify collection an icon is just a
+ * name string, and `@nuxt/ui/vite` inlines only the glyphs it finds referenced
+ * in the source — so tree-shaking is handled by the scanner instead.
+ *
+ * The names must stay written out as literals: the scanner matches `i-solar-*`
+ * text statically and cannot follow values built at runtime.
  */
-export { default as CursorIcon } from '@hugeicons/core-free-icons/Cursor01Icon'
-export { default as HandIcon } from '@hugeicons/core-free-icons/HandGrabIcon'
-export { default as PencilIcon } from '@hugeicons/core-free-icons/PencilIcon'
-export { default as BrushIcon } from '@hugeicons/core-free-icons/PaintBrush02Icon'
-export { default as LineIcon } from '@hugeicons/core-free-icons/LineIcon'
-export { default as RectangleIcon } from '@hugeicons/core-free-icons/SquareIcon'
-export { default as EllipseIcon } from '@hugeicons/core-free-icons/EllipseIcon'
-export { default as TextIcon } from '@hugeicons/core-free-icons/TextIcon'
-export { default as EraserIcon } from '@hugeicons/core-free-icons/Eraser01Icon'
 
-export { default as UndoIcon } from '@hugeicons/core-free-icons/UndoIcon'
-export { default as RedoIcon } from '@hugeicons/core-free-icons/RedoIcon'
-export { default as DeleteIcon } from '@hugeicons/core-free-icons/Delete02Icon'
-export { default as DuplicateIcon } from '@hugeicons/core-free-icons/Copy01Icon'
+/** An Iconify icon name, as accepted by `UIcon` / Nuxt UI `icon` props. */
+export type IconName = string
 
-export { default as ZoomInIcon } from '@hugeicons/core-free-icons/ZoomInAreaIcon'
-export { default as ZoomOutIcon } from '@hugeicons/core-free-icons/ZoomOutAreaIcon'
-export { default as FitScreenIcon } from '@hugeicons/core-free-icons/FitToScreenIcon'
+// ── Tools ──────────────────────────────────────────────────────────────────
+export const CursorIcon = 'i-solar-cursor-linear'
+export const HandIcon = 'i-solar-hand-shake-linear'
+export const PencilIcon = 'i-solar-pen-linear'
+export const BrushIcon = 'i-solar-pen-2-linear'
+export const LineIcon = 'i-solar-slash-square-linear'
+export const RectangleIcon = 'i-solar-stop-linear'
+export const EllipseIcon = 'i-solar-record-circle-linear'
+export const TextIcon = 'i-solar-text-linear'
+export const EraserIcon = 'i-solar-eraser-linear'
 
-export { default as SunIcon } from '@hugeicons/core-free-icons/Sun03Icon'
-export { default as MoonIcon } from '@hugeicons/core-free-icons/Moon02Icon'
+// ── History / object actions ───────────────────────────────────────────────
+export const UndoIcon = 'i-solar-undo-left-round-linear'
+export const RedoIcon = 'i-solar-undo-right-round-linear'
+export const DeleteIcon = 'i-solar-trash-bin-trash-linear'
+export const DuplicateIcon = 'i-solar-copy-linear'
 
-export { default as ExportImageIcon } from '@hugeicons/core-free-icons/Image02Icon'
-export { default as ExportJsonIcon } from '@hugeicons/core-free-icons/FileExportIcon'
-export { default as ImportIcon } from '@hugeicons/core-free-icons/Upload04Icon'
+// ── Viewport ───────────────────────────────────────────────────────────────
+export const ZoomInIcon = 'i-solar-magnifer-zoom-in-linear'
+export const ZoomOutIcon = 'i-solar-magnifer-zoom-out-linear'
+export const FitScreenIcon = 'i-solar-scale-linear'
 
-export { default as BringToFrontIcon } from '@hugeicons/core-free-icons/LayerBringToFrontIcon'
-export { default as BringForwardIcon } from '@hugeicons/core-free-icons/LayerBringForwardIcon'
-export { default as SendBackwardIcon } from '@hugeicons/core-free-icons/LayerSendBackwardIcon'
-export { default as SendToBackIcon } from '@hugeicons/core-free-icons/LayerSendToBackIcon'
+// ── Theme ──────────────────────────────────────────────────────────────────
+export const SunIcon = 'i-solar-sun-linear'
+export const MoonIcon = 'i-solar-moon-linear'
 
-export { default as PaletteIcon } from '@hugeicons/core-free-icons/PaintBoardIcon'
-export { default as StyleIcon } from '@hugeicons/core-free-icons/SlidersHorizontalIcon'
-export { default as PeersIcon } from '@hugeicons/core-free-icons/UserMultiple02Icon'
-export { default as LayersIcon } from '@hugeicons/core-free-icons/LayerIcon'
-export { default as MenuIcon } from '@hugeicons/core-free-icons/Menu01Icon'
-export { default as CloseIcon } from '@hugeicons/core-free-icons/Cancel01Icon'
+// ── Import / export ────────────────────────────────────────────────────────
+export const ExportImageIcon = 'i-solar-gallery-linear'
+export const ExportJsonIcon = 'i-solar-file-download-linear'
+export const ImportIcon = 'i-solar-upload-minimalistic-linear'
+
+// ── Z-order ────────────────────────────────────────────────────────────────
+export const BringToFrontIcon = 'i-solar-layers-minimalistic-linear'
+export const BringForwardIcon = 'i-solar-layers-linear'
+export const SendBackwardIcon = 'i-solar-layers-linear'
+export const SendToBackIcon = 'i-solar-layers-minimalistic-linear'
+
+// ── Panels ─────────────────────────────────────────────────────────────────
+export const PaletteIcon = 'i-solar-palette-linear'
+export const StyleIcon = 'i-solar-tuning-2-linear'
+export const PeersIcon = 'i-solar-users-group-rounded-linear'
+export const LayersIcon = 'i-solar-layers-linear'
+export const MenuIcon = 'i-solar-hamburger-menu-linear'
+export const CloseIcon = 'i-solar-close-circle-linear'

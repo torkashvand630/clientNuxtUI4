@@ -2,7 +2,6 @@
 
   <UDropdownMenu :items="items" :content="{ align: 'end', sideOffset: 4 }" @update:open="onOpen">
     <UButton color="neutral" variant="ghost" size="sm" class="!p-1" style="margin-top: 5px;padding-top: 5px" aria-label="select language">
-<!--      <HugeiconsIcon :icon="TranslateIcon"   />-->
       <icon-translate></icon-translate>
     </UButton>
 
@@ -21,9 +20,6 @@ import {langSelect} from "src/ui/langSelect.js";
 import {useLocalStore} from "stores/localStore.js";
 //import {usePWbStore} from "src/room/whiteboard/wbStore.js";
 
-import {TranslateIcon} from "src/ui/icons";
-import { HugeiconsIcon } from '@hugeicons/vue';
-import { Translate , Video01Icon } from '@hugeicons/core-free-icons';
 import IconTranslate from "@/assets/icon/iconTranslate.vue";
 
 const localStore = useLocalStore();

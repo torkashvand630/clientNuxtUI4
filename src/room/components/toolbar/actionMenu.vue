@@ -48,7 +48,7 @@
 
         <div class="p-2">
           <UButton color="neutral" variant="ghost" @click="onExitClick">
-            <HugeiconsIcon :icon="LogoutSquare01Icon" :size="20" :strokeWidth="1.5" class="text-orange-500" />
+            <UIcon :name="icons.logOut" class="size-5 text-orange-500" />
             <span class="text-orange-500 !text-xs">{{ t('exit') }}</span>
           </UButton>
         </div>
@@ -57,7 +57,7 @@
   </UPopover>
 </template>
 <script setup>
-import { piIcon } from "@/ui/icons.js";
+import { piIcon, icons } from "@/ui/icons.js";
 import {ref} from "vue";
 
 import {useLocalStore} from "@/stores/localStore.ts";
@@ -72,8 +72,6 @@ import {useSettingsStore} from "@/room/settings/settingsStore.ts";
 import {useControlStore} from "@/room/control/controlStore.ts";
 import {useUsersStore} from "@/room/users/usersStore.ts";
 import {useLayoutStore} from "@/room/layout/layoutStore.ts";
-import { HugeiconsIcon } from '@hugeicons/vue'
-import {LogoutSquare01Icon, Notification03Icon} from '@hugeicons/core-free-icons'
 import IconLogout from "@/assets/icon/iconLogout.vue";
 import UserRaction from "@/room/components/toolbar/userReaction/userRaction.vue";
 import {useUiLayout} from "stores/useUiLayout.js";

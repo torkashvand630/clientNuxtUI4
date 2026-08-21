@@ -42,7 +42,7 @@ const isMaximized = computed(() => layout.maximizedPodId === props.pod.id);
 
 
 <!--        <UButton-->
-<!--            icon="i-lucide-x"-->
+<!--            icon="i-solar-close-circle-linear"-->
 <!--            color="error"-->
 <!--            variant="ghost"-->
 <!--            size="xs"-->

@@ -9,7 +9,7 @@ defineProps<{ zone: PodZone }>();
     class="flex h-full w-full items-center justify-center rounded-xl     p-4 text-center"
   >
     <div class="max-w-60">
-      <UIcon name="i-lucide-square-plus" class="mb-2 size-7 " />
+      <UIcon name="i-solar-add-square-linear" class="mb-2 size-7 " />
       <p class="text-sm font-medium text-slate-400">
         No pods {{ zone === 'stage' ? 'on the stage' : 'in the side column' }}
       </p>

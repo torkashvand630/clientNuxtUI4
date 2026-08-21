@@ -8,12 +8,12 @@ import {
   EllipseIcon,
   EraserIcon,
   HandIcon,
+  type IconName,
   LineIcon,
   PencilIcon,
   RectangleIcon,
   TextIcon
 } from '../icons.ts'
-import type { IconArray } from '@hugeicons/vue'
 import {useSimpleWbStore} from "@/room/simpleWb/simpleWbStore.ts";
 
 const props = defineProps<{ tool: ToolId }>()
@@ -22,28 +22,28 @@ const emit = defineEmits<{ 'update:tool': [ToolId] }>()
 interface ToolSpec {
   id: ToolId
   label: string
-  icon: IconArray
+  icon: IconName
   shortcut: string
 }
 
 /** Grouped so the toolbar can render separators between logical clusters. */
 const groups: ToolSpec[][] = [
   [
-    { id: 'select', label: 'Select', icon: CursorIcon as IconArray, shortcut: 'V' },
-    { id: 'pan', label: 'Pan', icon: HandIcon as IconArray, shortcut: 'H' }
+    { id: 'select', label: 'Select', icon:CursorIcon, shortcut: 'V' },
+    { id: 'pan', label: 'Pan', icon:HandIcon, shortcut: 'H' }
   ],
   [
-    { id: 'freehand', label: 'Freehand', icon: PencilIcon as IconArray, shortcut: 'P' },
-    { id: 'brush', label: 'Brush', icon: BrushIcon as IconArray, shortcut: 'B' }
+    { id: 'freehand', label: 'Freehand', icon:PencilIcon, shortcut: 'P' },
+    { id: 'brush', label: 'Brush', icon:BrushIcon, shortcut: 'B' }
   ],
   [
-    { id: 'line', label: 'Line', icon: LineIcon as IconArray, shortcut: 'L' },
-    { id: 'rect', label: 'Rectangle', icon: RectangleIcon as IconArray, shortcut: 'R' },
-    { id: 'ellipse', label: 'Ellipse', icon: EllipseIcon as IconArray, shortcut: 'O' }
+    { id: 'line', label: 'Line', icon:LineIcon, shortcut: 'L' },
+    { id: 'rect', label: 'Rectangle', icon:RectangleIcon, shortcut: 'R' },
+    { id: 'ellipse', label: 'Ellipse', icon:EllipseIcon, shortcut: 'O' }
   ],
   [
-    { id: 'text', label: 'Text', icon: TextIcon as IconArray, shortcut: 'T' },
-    { id: 'eraser', label: 'Eraser', icon: EraserIcon as IconArray, shortcut: 'E' }
+    { id: 'text', label: 'Text', icon:TextIcon, shortcut: 'T' },
+    { id: 'eraser', label: 'Eraser', icon:EraserIcon, shortcut: 'E' }
   ]
 ]
 

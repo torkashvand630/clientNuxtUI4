@@ -21,7 +21,6 @@ const {
 <template>
   <UPopover :content="{ align: 'end', sideOffset: 4 }">
     <UButton color="neutral" variant="ghost"  size="sm" aria-label="theme colors">
-<!--      <HugeiconsIcon :icon="ColorsIcon" :size="18" />-->
       <icon-color/>
     </UButton>
 

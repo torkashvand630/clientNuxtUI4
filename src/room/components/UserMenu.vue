@@ -28,17 +28,17 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   avatar: user.value.avatar
 }], [{
   label: 'Profile',
-  icon: 'i-lucide-user'
+  icon: 'i-solar-user-linear'
 }, {
   label: 'Billing',
-  icon: 'i-lucide-credit-card'
+  icon: 'i-solar-card-linear'
 }, {
   label: 'Settings',
-  icon: 'i-lucide-settings',
+  icon: 'i-solar-settings-linear',
   to: '/settings'
 }], [{
   label: 'Theme',
-  icon: 'i-lucide-palette',
+  icon: 'i-solar-palette-linear',
   children: [{
     label: 'Primary',
     slot: 'chip',
@@ -82,10 +82,10 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }, {
   label: 'Appearance',
-  icon: 'i-lucide-sun-moon',
+  icon: 'i-solar-sun-2-linear',
   children: [{
     label: 'Light',
-    icon: 'i-lucide-sun',
+    icon: 'i-solar-sun-linear',
     type: 'checkbox',
     checked: colorMode.value === 'light',
     onSelect(e: Event) {
@@ -95,7 +95,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
     }
   }, {
     label: 'Dark',
-    icon: 'i-lucide-moon',
+    icon: 'i-solar-moon-linear',
     type: 'checkbox',
     checked: colorMode.value === 'dark',
     onUpdateChecked(checked: boolean) {
@@ -109,7 +109,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }], [{
   label: 'Templates',
-  icon: 'i-lucide-layout-template',
+  icon: 'i-solar-widget-linear',
   children: [{
     label: 'Starter',
     to: 'https://starter-vue-template.nuxt.dev/'
@@ -125,7 +125,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }], [{
   label: 'Documentation',
-  icon: 'i-lucide-book-open',
+  icon: 'i-solar-book-linear',
   to: 'https://ui.nuxt.com/docs/getting-started/installation/vue',
   target: '_blank'
 }, {
@@ -135,7 +135,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   target: '_blank'
 }], [{
   label: 'Log out',
-  icon: 'i-lucide-log-out'
+  icon: 'i-solar-logout-3-linear'
 }]]))
 </script>
 
@@ -149,7 +149,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       v-bind="{
         ...user,
         label: collapsed ? undefined : user?.name,
-        trailingIcon: collapsed ? undefined : 'i-lucide-chevrons-up-down'
+        trailingIcon: collapsed ? undefined : 'i-solar-sort-vertical-linear'
       }"
       color="neutral"
       variant="ghost"

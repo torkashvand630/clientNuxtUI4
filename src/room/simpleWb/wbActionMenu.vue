@@ -9,7 +9,7 @@ import fullscreen from "@/room/components/fullScreen/fullscreen.ts";
 import IconMax from "src/assets/icon/iconMax.vue";
 import {useUsersStore} from "src/room/users/usersStore.ts";
 //import wbViewport from "src/room/wbBridge/wbViewport.js";
-import { hugeIcon, MoreVerticalIcon } from "src/ui/icons";
+import { icons } from "src/ui/icons";
 
 const us=useUsersStore();
 const t = useLocalStore().get;
@@ -53,7 +53,7 @@ async function syncMyViewportWithEditor() {
         variant="ghost"
         square
         class="rounded-full"
-        :icon="hugeIcon(MoreVerticalIcon)"
+        :icon="icons.moreVertical"
         :disabled="wbStore.tmpDisable"
         aria-haspopup="true"
         aria-label="whiteboard menu"

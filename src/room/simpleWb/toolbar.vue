@@ -8,7 +8,7 @@
                   color="neutral" variant="ghost" size="sm"
                   :disabled="!us.perm.board || wbStore.tmpDisable || wbStore.pageSelected < 2"
                   @click="wbService.prevPage()"
-                  :icon="hugeIcon(ArrowLeft01Icon)"
+                  :icon="icons.arrowLeft"
                   class="!w-7 wPageNave"/>
 
       <!--   <USelect size="sm" v-model="wbStore.pageSelected" :items="wbStore.getPageList"
@@ -28,13 +28,13 @@
                   color="neutral" variant="ghost" size="sm"
                   :disabled="!us.perm.board || wbStore.tmpDisable ||  (wbStore.pageSelected >= wbStore.activeFile.pageCount)"
                   @click="wbService.nextPage()"
-                  :icon="hugeIcon(ArrowRight01Icon)"
+                  :icon="icons.arrowRight"
                   class="!w-7 wPageNave"/>
 
         <UTooltip v-if="us.perm.board && !wbStore.loadError" :text="t('edit')" :content="{ side: 'bottom' }">
           <UButton   :disabled="wbStore.tmpDisable"
                      variant="ghost" :color="wbStore.manualEdit ? 'primary' : 'neutral'" size="sm"
-                     :icon="hugeIcon(PencilIcon)" @click="manualEditClick"
+                     :icon="icons.pencil" @click="manualEditClick"
                      class="!w-7"/>
         </UTooltip>
 
@@ -43,7 +43,7 @@
         <UTooltip v-if="us.perm.board" :text="t('file_management')" :content="{ side: 'bottom' }">
           <UButton size="sm"
                    color="neutral" variant="ghost"
-                   :icon="hugeIcon(Upload01Icon)"   @click="fileIconClick" />
+                   :icon="icons.upload"   @click="fileIconClick" />
         </UTooltip>
 
 
@@ -52,7 +52,7 @@
 <!--           <UButton @click="resetConfirm($event)"   size="sm"-->
 <!--                 color="neutral" variant="ghost"-->
 <!--                 :disabled="wbStore.tmpDisable"-->
-<!--                 :icon="hugeIcon(Delete02Icon)" />-->
+<!--                 :icon="icons.trash" />-->
 <!--         </UTooltip>-->
 
 <!--       </div>-->
@@ -96,18 +96,9 @@ import {useLocalStore} from "src/stores/localStore.ts";
 // import pwaService from "src/room/whiteboard/pwaService.ts";
 // import manager from "src/room/whiteboard/manager.ts";
 import {useFileStore} from "@/room/file/file/fileStore.ts";
-import {CloudUploadIcon} from "@hugeicons/core-free-icons";
-import {HugeiconsIcon} from "@hugeicons/vue";
 import fullscreen from "@/room/components/fullScreen/fullscreen.ts";
 import IconMax from "src/assets/icon/iconMax.vue";
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  Delete02Icon,
-  hugeIcon,
-  PencilIcon,
-  Upload01Icon
-} from "src/ui/icons";
+import { icons } from "src/ui/icons";
 import {useToast} from "@nuxt/ui/composables/useToast";
 //import hhh from "zzzzz/blocksuite/helper/hhh.ts";
 import WbActionMenu from "src/room/simpleWb/wbActionMenu.vue";
