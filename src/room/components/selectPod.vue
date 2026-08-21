@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
-import AttendeePod from "@/room/attendee/AttendeePod.vue";
+
 import EmptyPodPanel from "@/room/components/EmptyPodPanel.vue";
-import chatPod2 from "@/room/components/chat/chatPdd2.vue";
+
 import type {Component} from "vue";
 import chat from 'src/room/chat/chats.vue'
 import users from "../users/users.vue";
 import webrtcWraper from "../webrtc/webrtcWraper.vue";
 import type {PodType} from "@/room/types/pod.ts";
-import file from 'src/room/file/file.vue'
+import file from '@/room/file/file/file.vue'
 import  wb from 'src/room/simpleWb/wb.vue'
-import officeFile from "../office/officeFile.vue";
+import officeFile from "@/room/file/office/officeFile.vue";
 import quiz from "src/room/quiz/quiz.vue"
 import diagramCom from "../diagram/diagramCom.vue";
 import playerComponent from "../player/playerComponent.vue";
 import screenShare from "src/room/panelManager/screenShare.vue"
-import ChatPod from "@/room/components/chat/ChatPod.vue";
+
 
 const props = defineProps<{
   pod: PodInstance;
@@ -37,7 +37,7 @@ const podComponents: Record<PodType, Component> = {
   attendees: users,
   officeLibre: officeFile,
   diagram: diagramCom,
-  officeOnly: ChatPod,
+  officeOnly: EmptyPodPanel,
   screen: screenShare,
   player: playerComponent,
 }

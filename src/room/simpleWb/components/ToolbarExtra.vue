@@ -18,7 +18,7 @@ import {
   SunIcon,
   UndoIcon
 } from '../icons.ts'
-import wbViewport from "@/room/wbBridge/wbViewport.ts";
+//import wbViewport from "@/room/wbBridge/wbViewport.ts";
 import {useUsersStore} from "@/room/users/usersStore.ts";
 import {useLocalStore} from "@/stores/localStore.ts";
 import {useSimpleWbStore} from "@/room/simpleWb/simpleWbStore.ts";

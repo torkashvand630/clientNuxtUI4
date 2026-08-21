@@ -324,7 +324,7 @@ export const useLayoutMStore = defineStore('layoutm', () => {
         // if(zone=='side') setPanelSideSet()
         //normalizeSizes(listVal);
         //if(zone=='stage') this.normalizeStageSizes()
-        meta.useStore().ensure(pod.id);
+
 
         activePodId.value = pod.id;
         if (zone === 'side') sideVisible.value = true;
@@ -345,7 +345,7 @@ export const useLayoutMStore = defineStore('layoutm', () => {
             if (zone == 'stage') normalizeStageSizes()
         }, 200)
 
-        if (pod) getPodMeta(pod.type).useStore().destroy(pod.id);
+
 
         if (activePodId.value === id) activePodId.value = listVal[index]?.id ?? listVal[index - 1]?.id ?? null;
         if (maximizedPodId.value === id) maximizedPodId.value = null;
@@ -440,7 +440,7 @@ export const useLayoutMStore = defineStore('layoutm', () => {
     };
 
     const resetLayout = (): void => {
-        Object.values(podRegistry).forEach((meta) => meta.useStore().reset());
+      //  Object.values(podRegistry).forEach((meta) => meta.useStore().reset());
         stagePods.value = [];
         sidePods.value = [];
         activePodId.value = null;

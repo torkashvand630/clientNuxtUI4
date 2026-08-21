@@ -95,10 +95,10 @@ import {useUsersStore} from "src/room/users/usersStore.ts";
 import {useLocalStore} from "src/stores/localStore.ts";
 // import pwaService from "src/room/whiteboard/pwaService.ts";
 // import manager from "src/room/whiteboard/manager.ts";
-import {useFileStore} from "src/room/file/fileStore.ts";
+import {useFileStore} from "@/room/file/file/fileStore.ts";
 import {CloudUploadIcon} from "@hugeicons/core-free-icons";
 import {HugeiconsIcon} from "@hugeicons/vue";
-import fullscreen from "src/room/component/fullScreen/fullscreen.ts";
+import fullscreen from "@/room/components/fullScreen/fullscreen.ts";
 import IconMax from "src/assets/icon/iconMax.vue";
 import {
   ArrowLeft01Icon,

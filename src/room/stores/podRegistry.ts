@@ -1,14 +1,6 @@
 import type { PodMeta, PodStoreApi, PodType } from '@/room/types/pod.ts';
 
-import { useWhiteboardPodStore } from './pods/whiteboard.store.ts';
-import { useVideoPodStore } from './pods/video.store.ts';
-import { useFilesPodStore } from './pods/files.store.ts';
-import { useLinksPodStore } from './pods/links.store.ts';
-import { useNotesPodStore } from './pods/notes.store.ts';
-import { usePollPodStore } from './pods/poll.store.ts';
-import { useQaPodStore } from './pods/qa.store.ts';
-import { useChatPodStore } from './pods/chat.store.ts';
-import { useAttendeesPodStore } from './pods/attendees.store.ts';
+
 import type {PodInstance} from "@/room/types/pod.ts";
 import { piIcon } from '@/ui/icons';
 
@@ -37,8 +29,8 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: PenToSquare,
     accent: 'text-amber-400',
     ring: 'ring-amber-400/30',
-    preferredZone: 'stage',
-    useStore: () => asApi(useWhiteboardPodStore())
+    preferredZone: 'stage'
+
   },
   video: {
     type: 'video',
@@ -46,8 +38,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Video,
     accent: 'text-rose-400',
     ring: 'ring-rose-400/30',
-    preferredZone: 'stage',
-    useStore: () => asApi(useVideoPodStore())
+    preferredZone: 'stage'
   },
   files: {
     type: 'files',
@@ -55,8 +46,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: CloudUpload,
     accent: 'text-emerald-400',
     ring: 'ring-emerald-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useFilesPodStore())
+    preferredZone: 'side'
   },
   links: {
     type: 'links',
@@ -64,8 +54,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Link,
     accent: 'text-cyan-400',
     ring: 'ring-cyan-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useLinksPodStore())
+    preferredZone: 'side'
   },
   notes: {
     type: 'notes',
@@ -73,8 +62,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: NoteSticky,
     accent: 'text-yellow-400',
     ring: 'ring-yellow-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useNotesPodStore())
+    preferredZone: 'side'
   },
   poll: {
     type: 'poll',
@@ -82,8 +70,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: ChartBar,
     accent: 'text-violet-400',
     ring: 'ring-violet-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(usePollPodStore())
+    preferredZone: 'side'
   },
   qa: {
     type: 'qa',
@@ -91,8 +78,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Question,
     accent: 'text-orange-400',
     ring: 'ring-orange-400/30',
-    preferredZone: 'stage',
-    useStore: () => asApi(useQaPodStore())
+    preferredZone: 'stage'
   },
   chat: {
     type: 'chat',
@@ -100,8 +86,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Comments,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   attendees: {
     type: 'attendees',
@@ -109,8 +94,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Users,
     accent: 'text-primary-400',
     ring: 'ring-primary-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useAttendeesPodStore())
+    preferredZone: 'side'
   },
   empty: {
     type: 'empty',
@@ -118,8 +102,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Comments,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   officeLibre: {
     type: 'officeLibre',
@@ -127,8 +110,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: FileWord,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   diagram: {
     type: 'diagram',
@@ -136,8 +118,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: ShareAlt,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   officeOnly: {
     type: 'officeOnly',
@@ -145,8 +126,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: FileWord,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   screen: {
     type: 'screen',
@@ -154,8 +134,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: Comments,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
   player: {
     type: 'player',
@@ -163,8 +142,7 @@ export const podRegistry: Record<PodType, PodMeta> = {
     icon: PlayCircle,
     accent: 'text-sky-400',
     ring: 'ring-sky-400/30',
-    preferredZone: 'side',
-    useStore: () => asApi(useChatPodStore())
+    preferredZone: 'side'
   },
 
 };

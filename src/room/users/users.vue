@@ -83,7 +83,7 @@ import {MoreHorizontalCircle01Icon, Settings02Icon, UserIcon, UserSettings02Icon
 //import {PanelType} from "src/model/messaging_pb.ts";
 import {HugeiconsIcon} from "@hugeicons/vue";
 import ShowPermission from "src/room/users/showPermission.vue";
-import UserReactionIcon from "src/room/component/userReaction/userReactionIcon.vue";
+import UserReactionIcon from "@/room/components/toolbar/userReaction/userReactionIcon.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import IconArrow from "@/assets/icon/iconArrow.vue";
 import {useLayoutMStore} from "@/room/stores/layout.store.ts";

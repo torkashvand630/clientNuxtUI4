@@ -1,7 +1,6 @@
 <script setup>
 import {useUiLayout} from "src/stores/useUiLayout.js";
-import {HugeiconsIcon} from "@hugeicons/vue";
-import {ColorsIcon} from "src/ui/icons";
+
 import IconColor from "@/assets/icon/iconColor.vue";
 
 const {

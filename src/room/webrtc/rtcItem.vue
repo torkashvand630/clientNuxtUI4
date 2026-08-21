@@ -51,7 +51,7 @@ import userManager from 'src/room/users/userManager.ts';
 import IconHand from "src/assets/icon/iconHand.vue";
 import IconMic from "src/assets/icon/iconMic.vue";
 import IconMicOff from "src/assets/icon/IconMicOff.vue";
-import UserReactionIcon from "src/room/component/userReaction/userReactionIcon.vue";
+import UserReactionIcon from "@/room/components/toolbar/userReaction/userReactionIcon.vue";
 
 const myRef = ref()
 const rtcStore = useRtcStore();

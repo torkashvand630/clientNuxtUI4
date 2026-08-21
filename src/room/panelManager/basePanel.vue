@@ -37,7 +37,7 @@
 import { usePanelStore } from 'src/room/panelManager/panelStore';
 import ScreenShare from 'src/room/panelManager/screenShare.vue';
 import { PanelType } from 'src/model/messaging_pb';
-import { useOfficeFileStore } from 'src/room/office/officeFileStore';
+import { useOfficeFileStore } from '@/room/file/office/officeFileStore';
 import testPlayer from 'src/room/player/testplayer.vue';
 import { useDesktopStreamingStore } from 'src/room/desktopStreaming/DesktopStreamingStore';
 import {useLayoutStore} from 'src/room/layout/layoutStore.ts';

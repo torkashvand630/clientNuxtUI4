@@ -5,10 +5,10 @@ import {useLocalStore} from "src/stores/localStore.ts";
 import {useSimpleWbStore} from "src/room/simpleWb/simpleWbStore.ts";
 //import hhh from "zzzzz/blocksuite/helper/hhh.ts";
 //import manager from "src/room/whiteboard/manager.ts";
-import fullscreen from "src/room/component/fullScreen/fullscreen.ts";
+import fullscreen from "@/room/components/fullScreen/fullscreen.ts";
 import IconMax from "src/assets/icon/iconMax.vue";
 import {useUsersStore} from "src/room/users/usersStore.ts";
-import wbViewport from "src/room/wbBridge/wbViewport.js";
+//import wbViewport from "src/room/wbBridge/wbViewport.js";
 import { hugeIcon, MoreVerticalIcon } from "src/ui/icons";
 
 const us=useUsersStore();
@@ -29,7 +29,7 @@ function onOpenChange(value) {
 function syncOtherViewportWithMe() {
  // wbStore.syncOtherViewportWithMe = !wbStore.syncOtherViewportWithMe;
   if(!wbStore.syncOtherViewportWithMe){
-    wbViewport.forceSendViewport()
+    //wbViewport.forceSendViewport()
   }
 }
 async function syncMyViewportWithEditor() {

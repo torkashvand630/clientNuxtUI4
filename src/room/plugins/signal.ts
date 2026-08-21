@@ -10,7 +10,7 @@ import {joinRoom} from "src/room/join/joinRoom.ts";
 import {useChatStore} from "src/room/chat/chatStore.ts";
 //import manager from "src/room/whiteboard/manager.ts";
 //import hhh from "zzzzz/blocksuite/helper/hhh.ts";
-import wbBridge from "src/room/wbBridge/wbBridge.ts";
+//import wbBridge from "src/room/wbBridge/wbBridge.ts";
 
 
 // import { useJoinStore } from 'src/room/join/joinStore';

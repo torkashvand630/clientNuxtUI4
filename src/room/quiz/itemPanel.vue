@@ -23,7 +23,7 @@ import { piIcon } from "src/ui/icons";
 import Create from "src/room/quiz/create.vue";
 import Answer from "src/room/quiz/answer.vue";
 import Result from "src/room/quiz/result.vue";
-import List from "@/room/office/list.vue";
+import List from "@/room/file/office/list.vue";
 
 const us=useUsersStore()
 const qs = useQuizStore();

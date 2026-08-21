@@ -1,11 +1,11 @@
 import { defineStore } from 'pinia';
 import type {ClientConfig} from 'src/model/model_pb.ts';
-import fullscreen from "src/room/component/fullScreen/fullscreen.ts";
+import fullscreen from "@/room/components/fullScreen/fullscreen.ts";
 //import { symRoundedLightMode } from '@quasar/extras/material-symbols-rounded';
 export const useSettingsStore = defineStore('setting', {
   state: () => {
     return {
-      title: 'tttt',
+      title: '',
       drawer: false,
       rDrawer: false,
       activeTab: 'endMeet',

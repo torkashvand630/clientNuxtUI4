@@ -5,9 +5,9 @@ import type {Whiteboard} from "@/room/simpleWb/core/whiteboard.ts";
 import {useUsersStore} from "@/room/users/usersStore.ts";
 import {Canvas, Image, Point} from "fabric";
 import {type SimpleWbMessage, simpleWbMessageType} from "@/model/model_pb.ts";
-import fileService from "@/room/file/fileService.ts";
+import fileService from "@/room/file/file/fileService.ts";
 import {useSimpleWbStore} from "@/room/simpleWb/simpleWbStore.ts";
-import {useFileStore} from "@/room/file/fileStore.ts";
+import {useFileStore} from "@/room/file/file/fileStore.ts";
 import {wbService} from "@/room/simpleWb/wbService.ts";
 import appData from "@/plugins/appData.ts";
 

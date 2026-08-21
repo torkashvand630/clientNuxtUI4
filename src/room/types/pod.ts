@@ -60,7 +60,6 @@ export interface PodMeta {
     accent: string;
     ring: string;
     preferredZone: PodZone;
-    useStore: () => PodStoreApi;
 }
 
 export interface SplitpanesPaneSize {

@@ -5,8 +5,7 @@ import EmptyPodPanel from './EmptyPodPanel.vue';
 import { useLayoutMStore } from '@/room/stores/layout.store.ts';
 import { getPodMeta } from '@/room/stores/podRegistry.ts';
 import type { PodInstance, PodZone } from '@/room/types/pod.ts';
-import AttendeePod from "@/room/attendee/AttendeePod.vue";
-import IconArrow from "@/assets/icon/iconArrow.vue";
+
 
 const props = defineProps<{
   pod: PodInstance;
