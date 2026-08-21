@@ -35,7 +35,7 @@ import Upload from "@/room/file/file/upload.vue";
 import List from "@/room/file/file/list.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import IconArrow from "@/assets/icon/iconArrow.vue";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import PodMenu from "@/room/components/podMenu.vue";
 const layout = useLayoutMStore();
 const props = defineProps<{

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useLayoutMStore } from '@/room/stores/layout.store.ts';
+import { useLayoutMStore } from '@/room/layout/layout.store.ts';
 import { useViewport } from '@/room/composables/useViewport.ts';
 
 const layout = useLayoutMStore();

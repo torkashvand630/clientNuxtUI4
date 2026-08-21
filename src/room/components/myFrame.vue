@@ -2,8 +2,8 @@
 import {type Component, computed} from 'vue';
 
 import EmptyPodPanel from './EmptyPodPanel.vue';
-import { useLayoutMStore } from '@/room/stores/layout.store.ts';
-import { getPodMeta } from '@/room/stores/podRegistry.ts';
+import { useLayoutMStore } from '@/room/layout/layout.store.ts';
+import { getPodMeta } from '@/room/layout/podRegistry.ts';
 import type { PodInstance, PodZone } from '@/room/types/pod.ts';
 
 

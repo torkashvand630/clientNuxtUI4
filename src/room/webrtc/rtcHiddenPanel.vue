@@ -3,7 +3,7 @@
 import Webrtc from "@/room/webrtc/webrtc.vue";
 import {onMounted, ref, watch} from "vue";
 import {useLayoutStore} from "@/room/layout/layoutStore.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 const myRef = ref()
 const ls = useLayoutMStore();
 

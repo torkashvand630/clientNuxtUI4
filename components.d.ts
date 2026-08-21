@@ -12,7 +12,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    AppConfig: typeof import('./src/components/AppConfig.vue')['default']
     ConfigBtn: typeof import('./src/components/configBtn.vue')['default']
     MyMenu: typeof import('./src/components/myMenu.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
@@ -52,7 +51,6 @@ declare module 'vue' {
 
 // For TSX support
 declare global {
-  const AppConfig: typeof import('./src/components/AppConfig.vue')['default']
   const ConfigBtn: typeof import('./src/components/configBtn.vue')['default']
   const MyMenu: typeof import('./src/components/myMenu.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']

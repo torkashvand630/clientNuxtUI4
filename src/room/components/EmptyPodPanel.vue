@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue';
-import {getPodMeta} from '@/room/stores/podRegistry.ts';
+import {getPodMeta} from '@/room/layout/podRegistry.ts';
 import type {PodInstance, PodZone} from '@/room/types/pod.ts';
 import MyFrame from "@/room/components/myFrame.vue";
 import PodMenu from "@/room/components/podMenu.vue";

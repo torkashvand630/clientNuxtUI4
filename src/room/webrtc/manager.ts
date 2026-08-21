@@ -19,8 +19,8 @@ import { useUsersStore } from 'src/room/users/usersStore.ts';
 //import manager from 'src/room/professionalWhiteboard/manager.ts';
 import { useLayoutStore } from 'src/room/layout/layoutStore.ts';
 import activity from "src/room/plugins/activity.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
-import {podRegistry} from "@/room/stores/podRegistry.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
+import {podRegistry} from "@/room/layout/podRegistry.ts";
 
 export const rtcManager = {
   AddTrackPublication(track2: RemoteTrack | LocalTrack | null, publication: RemoteTrackPublication | LocalTrackPublication, participant: RemoteParticipant | LocalParticipant) {

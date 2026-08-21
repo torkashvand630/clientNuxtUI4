@@ -48,7 +48,7 @@ import ChatItem from 'src/room/chat/chatItem.vue';
 import ChatDropDown from "src/room/chat/chatDropDown.vue";
 import InputForm from "src/room/chat/inputForm.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 const layout = useLayoutMStore();
 const props = defineProps<{
   pod: PodInstance;

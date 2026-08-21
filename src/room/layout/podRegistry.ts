@@ -2,7 +2,7 @@ import type { PodMeta, PodStoreApi, PodType } from '@/room/types/pod.ts';
 
 
 import type {PodInstance} from "@/room/types/pod.ts";
-import { piIcon } from '@/ui/icons';
+import { piIcon } from '@/ui/icons.ts';
 
 const User = piIcon('user');
 const CloudUpload = piIcon('cloud-upload');

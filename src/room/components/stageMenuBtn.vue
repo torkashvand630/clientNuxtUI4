@@ -36,7 +36,7 @@ import {useUsersStore} from "@/room/users/usersStore.js";
 import {useLayoutStore} from "@/room/layout/layoutStore.js";
 import {useLocalStore} from "@/stores/localStore.js";
 import {useRoom} from "@/room/composables/useRoom.js";
-import {AllPodRegistry, podRegistry} from "@/room/stores/podRegistry.js";
+import {AllPodRegistry, podRegistry} from "@/room/layout/podRegistry.ts";
 import IconArrow from "@/assets/icon/iconArrow.vue";
 
 const {meeting, attendees, chat, layout, leave, endMeeting} = useRoom()

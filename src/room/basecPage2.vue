@@ -3,7 +3,7 @@ import {computed, onMounted, ref, watch} from 'vue';
 import { Splitpanes2, Pane } from '@/room/utils/splitpanes.es';
 import MainToolbar from '@/room/components/toolbar/MainToolbar.vue';
 import StageArea from '@/room/components/StageArea.vue';
-import { useLayoutMStore } from '@/room/stores/layout.store';
+import { useLayoutMStore } from '@/room/layout/layout.store.ts';
 import { useViewport } from '@/room/composables/useViewport';
 
 import type { SplitpanesPaneSize } from '@/room/types/pod';

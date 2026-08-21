@@ -102,7 +102,7 @@ import {HugeiconsIcon} from "@hugeicons/vue";
 import UserRaction from "@/room/components/toolbar/userReaction/userRaction.vue";
 import {useRecordStore} from "@/room/record/recordStore.ts";
 import {useDiagramStore} from "@/room/diagram/diagramStore.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import {useRoom} from "@/room/composables/useRoom.ts";
 const {us , layout} = useRoom()
 

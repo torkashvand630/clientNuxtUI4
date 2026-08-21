@@ -6,7 +6,7 @@ import IconArrow from "@/assets/icon/iconArrow.vue";
 import type {PodInstance} from "@/room/types/pod.js";
 import type {PodZone} from "@/room/types/pod.js";
 import podsMenu from "@/room/plugins/podsMenu.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 
 const User = piIcon('user');
 const Times = piIcon('times');

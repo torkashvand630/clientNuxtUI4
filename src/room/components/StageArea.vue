@@ -3,7 +3,7 @@ import { computed } from 'vue';
 //import { Splitpanes, Pane } from 'splitpanes';
 import { Splitpanes2, Pane } from '@/room/utils/splitpanes.es.js';
 import ZonePlaceholder from './ZonePlaceholder.vue';
-import { useLayoutMStore } from '@/room/stores/layout.store.ts';
+import { useLayoutMStore } from '@/room/layout/layout.store.ts';
 import type { SplitpanesPaneSize } from '@/room/types/pod.ts';
 import SelectPod from "@/room/components/selectPod.vue";
 import {useLocalStore} from "@/stores/localStore.ts";

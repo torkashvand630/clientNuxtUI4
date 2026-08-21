@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref} from "vue";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import {useLocalStore} from "@/stores/localStore.ts";
 import SelectPod from "@/room/components/selectPod.vue";
 const t = useLocalStore().get;

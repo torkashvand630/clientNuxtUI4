@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import {useLayoutStore} from "@/room/layout/layoutStore.ts";
 import {onMounted, ref} from "vue";

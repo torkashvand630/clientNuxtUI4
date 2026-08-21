@@ -70,7 +70,7 @@ import {usePanelStore} from "src/room/panelManager/panelStore.ts";
 import {PanelType} from "src/model/messaging_pb.ts";
 import {useLayoutStore} from "src/room/layout/layoutStore.ts";
 import IconArrow from "@/assets/icon/iconArrow.vue";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import PodMenu from "@/room/components/podMenu.vue";
 import {REACTION_PALETTE} from "@/room/types";

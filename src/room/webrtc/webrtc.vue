@@ -60,7 +60,7 @@ import {TmpUser} from "src/room/webrtc/tmpUser.ts";
 import {Pane, Splitpanes2} from "src/room/plugins/splitpanes.es";
 import IconArrow from "@/assets/icon/iconArrow.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import {debounce} from '../utils/format.ts'
 
 const myRef = ref()

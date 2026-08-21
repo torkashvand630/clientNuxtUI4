@@ -86,7 +86,7 @@ import ShowPermission from "src/room/users/showPermission.vue";
 import UserReactionIcon from "@/room/components/toolbar/userReaction/userReactionIcon.vue";
 import type {PodInstance, PodZone} from "@/room/types/pod.ts";
 import IconArrow from "@/assets/icon/iconArrow.vue";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 import PodMenu from "@/room/components/podMenu.vue";
 
 const micIcon = piIcon('microphone', 14);

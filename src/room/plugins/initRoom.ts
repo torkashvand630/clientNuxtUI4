@@ -4,7 +4,7 @@ import appData from 'src/plugins/appData';
 import layout from "src/room/layout/layout.ts";
 import {useLayoutStore} from "src/room/layout/layoutStore.ts";
 import {useJoinStore} from "src/room/join/joinStore.ts";
-import {useLayoutMStore} from "@/room/stores/layout.store.ts";
+import {useLayoutMStore} from "@/room/layout/layout.store.ts";
 //import manager from "src/room/whiteboard/manager.ts";
 
 const initRoom={
