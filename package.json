@@ -15,8 +15,7 @@
     "dependencies": {
         "@bufbuild/protobuf": "^2.12.0",
         "@bufbuild/protoc-gen-es": "^2.12.0",
-        "@hugeicons/core-free-icons": "^4.2.0",
-        "@hugeicons/vue": "^1.0.5",
+        "@iconify-json/solar": "^1.2.8",
         "@iconify-json/uil": "^1.2.3",
         "@nuxt/ui": "4.10.0",
         "@tailwindcss/vite": "^4.3.1",

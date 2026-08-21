@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { HugeiconsIcon } from '@hugeicons/vue'
-import type { IconArray } from '@hugeicons/vue'
+import type { IconName } from '../icons.ts'
 
 /**
  * A single square icon button used throughout the chrome.
@@ -10,11 +9,11 @@ import type { IconArray } from '@hugeicons/vue'
  * Nuxt UI `UButton` padding.
  *
  * The tooltip is a Nuxt UI `UTooltip` (the PrimeVue `v-tooltip` directive is
- * gone), and the glyph comes from `@hugeicons/core-free-icons`.
+ * gone), and the glyph is a Solar Iconify name rendered by `UIcon`.
  */
 const props = withDefaults(
   defineProps<{
-    icon: IconArray
+    icon: IconName
     label: string
     active?: boolean
     disabled?: boolean
@@ -50,7 +49,7 @@ const tooltip = () => {
       :aria-pressed="active"
       @click="$emit('click')"
     >
-      <HugeiconsIcon :icon="icon" :size="18" :stroke-width="1.7" />
+      <UIcon :name="icon" class="size-[18px]" />
     </UButton>
   </UTooltip>
 </template>

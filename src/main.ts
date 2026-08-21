@@ -13,12 +13,8 @@ import { registerSW } from 'virtual:pwa-register'
 import {registerCustomSW} from "src/plugins/registerCustomSW.ts";
 import Toast, {type PluginOptions } from "vue-toastification";
 import ui from '@nuxt/ui/vue-plugin';
-import { registerHugeIcons } from "src/ui/registerIcons";
 
 console.log('start22')
-
-// Make the legacy `i-lucide-*` icon names in this app resolve to HugeIcons.
-registerHugeIcons()
 
 registerCustomSW()
 const options: PluginOptions = {

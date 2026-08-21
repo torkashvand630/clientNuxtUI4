@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { HugeiconsIcon, type IconArray } from '@hugeicons/vue'
 import type { SelectionCapabilities, StyleState, ToolId } from '@/room/simpleWb/types'
 import { PaletteIcon, StyleIcon } from '../icons.ts'
 
@@ -141,7 +140,7 @@ const heading = computed(() => {
             :aria-label="`Stroke colour ${style.stroke}`"
           >
             <span class="swatch-chip" :style="{ background: style.stroke }" />
-<!--          <HugeiconsIcon :icon="PaletteIcon as IconArray" :size="13" :stroke-width="1.8" />-->
+<!--          <UIcon :name="PaletteIcon" class="size-[13px]" />-->
           </button>
 
           <template #content>

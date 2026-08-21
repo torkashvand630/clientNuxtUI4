@@ -72,17 +72,7 @@ import chatService from "src/room/chat/chatService.js";
 import appTimer from 'src/components/appTimer/appTimer.ts';
 import chatReactionService from "src/room/chat/chatReaction.js";
 import ReactionForm from "src/room/chat/reactionForm.vue";
-import {
-  Bookmark02Icon,
-  Copy01Icon,
-  Delete02Icon,
-  HeartIcon,
-  hugeIcon,
-  MailReply01Icon,
-  PencilEdit02Icon,
-  piIcon,
-  PinIcon,
-} from "src/ui/icons";
+import { icons, piIcon } from "src/ui/icons";
 
 const localStore = useLocalStore();
 const t = useLocalStore().get;
@@ -121,26 +111,26 @@ const menuApi = {
 const items = computed(() => {
   const list = [];
   if (us.perm.chat) {
-    list.push({ value: 'reply', slot: 'reply', tabLabel: t('reply'), hugeIcon: hugeIcon(MailReply01Icon) });
+    list.push({ value: 'reply', slot: 'reply', tabLabel: t('reply'), hugeIcon: icons.mailReply });
   }
   if (us.me.role || us.me.id === chatStore.current.UserId) {
-    list.push({ value: 'edit', slot: 'edit', tabLabel: t('edit'), hugeIcon: hugeIcon(PencilEdit02Icon) });
+    list.push({ value: 'edit', slot: 'edit', tabLabel: t('edit'), hugeIcon: icons.pencilEdit });
   }
-  list.push({ value: 'copy', slot: 'copy', tabLabel: t('copy'), hugeIcon: hugeIcon(Copy01Icon) });
+  list.push({ value: 'copy', slot: 'copy', tabLabel: t('copy'), hugeIcon: icons.copy });
   if (us.me.role && us.perm.chat && !chatStore.current.IsPrivate) {
     const pinned = chatStore.pinChatId === chatStore.current.ID;
     list.push({
       value: 'pin',
       slot: 'pin',
       tabLabel: pinned ? 'unPin' : 'pin',
-      hugeIcon: hugeIcon(pinned ? Bookmark02Icon : PinIcon),
+      hugeIcon: pinned ? icons.bookmark : icons.pin,
     });
   }
   if (us.me.role && us.perm.chat && chatStore.pinChatId !== chatStore.current.ID) {
-    list.push({ value: 'delete', slot: 'delete', tabLabel: t('delete'), hugeIcon: hugeIcon(Delete02Icon) });
+    list.push({ value: 'delete', slot: 'delete', tabLabel: t('delete'), hugeIcon: icons.trash });
   }
   if (us.perm.chat && !chatStore.current.IsPrivate) {
-    list.push({ value: 'reaction', slot: 'reaction', tabLabel: t('reaction'), hugeIcon: hugeIcon(HeartIcon) });
+    list.push({ value: 'reaction', slot: 'reaction', tabLabel: t('reaction'), hugeIcon: icons.heart });
   }
   return list;
 });

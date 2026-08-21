@@ -16,7 +16,7 @@
  */
 import { computed, ref, type Ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import { hugeIcon, ArrowDown01Icon, ArrowUp01Icon, ArrowDataTransferVerticalIcon } from 'src/ui/icons'
+import { icons } from 'src/ui/icons'
 
 /** Server-side pagination + sorting state, mirroring the legacy shape. */
 export interface DashPagination {
@@ -54,9 +54,9 @@ export interface DashColumn {
   headerClass?: string
 }
 
-const sortAscIcon = hugeIcon(ArrowUp01Icon, 14)
-const sortDescIcon = hugeIcon(ArrowDown01Icon, 14)
-const sortNoneIcon = hugeIcon(ArrowDataTransferVerticalIcon, 14)
+const sortAscIcon = icons.sortAsc
+const sortDescIcon = icons.sortDesc
+const sortNoneIcon = icons.sortNone
 
 /** Page-size choices rendered next to the pager (was `rowsPerPageOptions`). */
 export const rowsPerPageOptions = [3, 7, 10, 15, 20, 30]

@@ -3,8 +3,7 @@ import {useUiLayout} from "src/stores/useUiLayout";
 import {onMounted} from "vue";
 import initApp from "src/plugins/initApp.ts";
 import SurfaceBtn from "src/components/surfaceBtn.vue";
-import {HugeiconsIcon} from "@hugeicons/vue";
-import {Moon02Icon, Sun03Icon} from "@hugeicons/core-free-icons";
+import { icons } from "src/ui/icons";
 
 const { primaryColors, surfaces, primary, surface, isDarkMode, updateColors ,
   setDarkMode, setSurface , setPrimary , toggleDarkMode ,  darkness,
@@ -73,7 +72,7 @@ onMounted(() => {
       :aria-label="isDarkMode ? 'light mode' : 'dark mode'"
       @click="toggleDarkMode"
   >
-    <HugeiconsIcon :icon="isDarkMode ? Moon02Icon : Sun03Icon" :size="18" />
+    <UIcon :name="isDarkMode ? icons.moon : icons.sun" class="size-[18px]" />
   </UButton>
 </template>
 

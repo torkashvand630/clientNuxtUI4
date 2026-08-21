@@ -16,31 +16,31 @@
 
     <template v-if="layout.width > 900">
       <UTooltip v-if="us.perm.board " :text="t('ProfessionalWhiteboard')"><UButton color="neutral" variant="soft" size="sm" @click="panelManager.onProfessionalWhiteboardIconClick()" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="PencilEdit02Icon" :size="22" :class="ps.activePanel===PanelType.WB ? 'pc' : ''" />
+        <UIcon :name="icons.pencilEdit" :class="['size-[22px]', ps.activePanel===PanelType.WB ? 'pc' : '']" />
       </UButton></UTooltip>
 
       <UTooltip v-if="us.me.role" :text="t('conference')"><UButton color="neutral" variant="soft" @click="panelManager.onConferenceIconClick()" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="ComputerUserIcon" :size="22" :class="ps.activePanel===PanelType.Conference ? 'pc' : ''"  />
+        <UIcon :name="icons.computerUser" :class="['size-[22px]', ps.activePanel===PanelType.Conference ? 'pc' : '']" />
       </UButton></UTooltip>
 
       <UTooltip :text="t('file_management')"><UButton color="neutral" variant="soft" @click="fileIconClick" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="CloudUploadIcon" :size="22"   />
+        <UIcon :name="icons.cloudUpload" class="size-[22px]" />
       </UButton></UTooltip>
 
       <UTooltip v-if="useOfficeFileStore().officeFileDto.enable" :text="t('office_file_management')"><UButton color="neutral" variant="soft" @click="officeFileIconClick" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="Files02Icon" :size="22"  :class="ps.activePanel===PanelType.Office ? 'pc' : ''" />
+        <UIcon :name="icons.files" :class="['size-[22px]', ps.activePanel===PanelType.Office ? 'pc' : '']" />
       </UButton></UTooltip>
 
       <UTooltip v-if="useDiagramStore().model.enable && us.me.role" :text="t('diagram')"><UButton color="neutral" variant="soft" @click="panelManager.onDiagramIconClick()" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="ThreeDScaleIcon" :size="22"  :class="ps.activePanel===PanelType.Diagram ? 'pc' : ''" />
+        <UIcon :name="icons.diagram" :class="['size-[22px]', ps.activePanel===PanelType.Diagram ? 'pc' : '']" />
       </UButton></UTooltip>
 
       <UTooltip v-if="us.perm.player" :text="t('mediaPlayer')"><UButton color="neutral" variant="soft" style="padding: 5px" @click="playerIconClick">
-        <HugeiconsIcon :icon="PlaySquareIcon" :size="22" :class="ps.activePanel===PanelType.Player ? 'pc' : ''" />
+        <UIcon :name="icons.playSquare" :class="['size-[22px]', ps.activePanel===PanelType.Player ? 'pc' : '']" />
       </UButton></UTooltip>
 
       <UTooltip :text="t('quiz')"><UButton color="neutral" variant="soft" @click="quiz.iconClick()" aria-haspopup="true" class="!p-1">
-        <HugeiconsIcon :icon="HelpSquareIcon" :size="22"    />
+        <UIcon :name="icons.helpSquare" class="size-[22px]" />
       </UButton></UTooltip>
 
       <UTooltip v-if="us.me.role && useRecordStore().model.Enable" :text="t('recordAndStream')"><UButton color="neutral" variant="soft" style=" padding: 4px" @click="recordIconClick">
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { piIcon } from "@/ui/icons.ts";
+import { piIcon, icons } from "@/ui/icons.ts";
 //import SelectLang from 'components/SelectLang.vue';
 import {useLayoutStore} from '@/room/layout/layoutStore.ts';
 // import raiseHand from 'src/room/component/raiseHand/raiseHand.vue';
@@ -89,16 +89,6 @@ import ConfigBtn from "@/components/configBtn.vue";
 
 import IconRecord from "@/assets/icon/iconRecord.vue";
 
-import {
-  Activity03Icon,
-  BoardMathIcon,
-  CloudUploadIcon,
-  ComputerUserIcon,
-  Files02Icon, HelpSquareIcon, PencilEdit02Icon, PlaySquareIcon,
-  Quiz01Icon, ThreeDScaleIcon,
-  XVariableCircleIcon
-} from "@hugeicons/core-free-icons";
-import {HugeiconsIcon} from "@hugeicons/vue";
 import UserRaction from "@/room/components/toolbar/userReaction/userRaction.vue";
 import {useRecordStore} from "@/room/record/recordStore.ts";
 import {useDiagramStore} from "@/room/diagram/diagramStore.ts";

@@ -4,7 +4,7 @@
 
       <div class="chatField">
         <UPopover>
-          <UButton icon="i-lucide-smile" size="xs" variant="ghost" color="neutral" aria-label="Insert emoji" />
+          <UButton icon="i-solar-smile-circle-linear" size="xs" variant="ghost" color="neutral" aria-label="Insert emoji" />
           <template #content>
             <div class="flex flex-wrap gap-0.5 p-1.5" style="max-width: 12rem">
               <button

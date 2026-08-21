@@ -17,7 +17,7 @@ const activeTitle = computed(
   >
     <user-menu></user-menu>
     <span class="inline-flex items-center gap-1.5 text-emerald-400">
-      <UIcon name="i-lucide-circle" class="size-2" /> Connected
+      <UIcon name="i-solar-record-circle-linear" class="size-2" /> Connected
     </span>
     <span class="hidden sm:inline">Stage: {{ layout.stagePods.length }}</span>
     <span class="hidden sm:inline">Side: {{ layout.sidePods.length }}</span>

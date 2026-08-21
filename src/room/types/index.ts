@@ -15,9 +15,9 @@ export const ROLE_ORDER: Record<Role, number> = {
 }
 
 export const ROLE_META: Record<Role, { label: string; plural: string; icon: string; color: 'primary' | 'warning' | 'neutral' }> = {
-  host: { label: 'Host', plural: 'Hosts', icon: 'i-lucide-crown', color: 'warning' },
-  presenter: { label: 'Presenter', plural: 'Presenters', icon: 'i-lucide-presentation', color: 'primary' },
-  participant: { label: 'Participant', plural: 'Participants', icon: 'i-lucide-user', color: 'neutral' }
+  host: { label: 'Host', plural: 'Hosts', icon: 'i-solar-crown-linear', color: 'warning' },
+  presenter: { label: 'Presenter', plural: 'Presenters', icon: 'i-solar-presentation-graph-linear', color: 'primary' },
+  participant: { label: 'Participant', plural: 'Participants', icon: 'i-solar-user-linear', color: 'neutral' }
 }
 
 /* --------------------------------------------------------------- attendee */
@@ -46,16 +46,16 @@ export interface StatusMeta {
 }
 
 export const STATUS_LIST: StatusMeta[] = [
-  { value: 'raise-hand', label: 'Raise Hand', icon: 'i-lucide-hand', emoji: '✋', transient: false },
-  { value: 'agree', label: 'Agree', icon: 'i-lucide-thumbs-up', emoji: '👍', transient: false },
-  { value: 'disagree', label: 'Disagree', icon: 'i-lucide-thumbs-down', emoji: '👎', transient: false },
-  { value: 'stepped-away', label: 'Stepped Away', icon: 'i-lucide-door-open', emoji: '🚪', transient: false },
-  { value: 'speak-louder', label: 'Speak Louder', icon: 'i-lucide-volume-2', emoji: '🔊', transient: true },
-  { value: 'speak-softer', label: 'Speak Softer', icon: 'i-lucide-volume-1', emoji: '🔉', transient: true },
-  { value: 'speed-up', label: 'Speed Up', icon: 'i-lucide-fast-forward', emoji: '⏩', transient: true },
-  { value: 'slow-down', label: 'Slow Down', icon: 'i-lucide-rewind', emoji: '⏪', transient: true },
-  { value: 'laughter', label: 'Laughter', icon: 'i-lucide-laugh', emoji: '😂', transient: true },
-  { value: 'applause', label: 'Applause', icon: 'i-lucide-party-popper', emoji: '👏', transient: true }
+  { value: 'raise-hand', label: 'Raise Hand', icon: 'i-solar-hand-stars-linear', emoji: '✋', transient: false },
+  { value: 'agree', label: 'Agree', icon: 'i-solar-like-linear', emoji: '👍', transient: false },
+  { value: 'disagree', label: 'Disagree', icon: 'i-solar-dislike-linear', emoji: '👎', transient: false },
+  { value: 'stepped-away', label: 'Stepped Away', icon: 'i-solar-exit-linear', emoji: '🚪', transient: false },
+  { value: 'speak-louder', label: 'Speak Louder', icon: 'i-solar-volume-loud-linear', emoji: '🔊', transient: true },
+  { value: 'speak-softer', label: 'Speak Softer', icon: 'i-solar-volume-small-linear', emoji: '🔉', transient: true },
+  { value: 'speed-up', label: 'Speed Up', icon: 'i-solar-rewind-forward-linear', emoji: '⏩', transient: true },
+  { value: 'slow-down', label: 'Slow Down', icon: 'i-solar-rewind-back-linear', emoji: '⏪', transient: true },
+  { value: 'laughter', label: 'Laughter', icon: 'i-solar-sticker-smile-circle-linear', emoji: '😂', transient: true },
+  { value: 'applause', label: 'Applause', icon: 'i-solar-confetti-linear', emoji: '👏', transient: true }
 ]
 
 export const STATUS_MAP: Record<string, StatusMeta> = Object.fromEntries(
@@ -144,7 +144,7 @@ export const POD_CATALOG: Record<PodType, PodMeta> = {
   attendee: {
     type: 'attendee',
     title: 'Attendees',
-    icon: 'i-lucide-users',
+    icon: 'i-solar-users-group-rounded-linear',
     defaults: { w: 26, h: 60 },
     min: { w: 16, h: 22 },
     description: 'Roster, roles, statuses and host controls.'
@@ -152,7 +152,7 @@ export const POD_CATALOG: Record<PodType, PodMeta> = {
   chat: {
     type: 'chat',
     title: 'Chat',
-    icon: 'i-lucide-message-square',
+    icon: 'i-solar-chat-square-linear',
     defaults: { w: 34, h: 60 },
     min: { w: 20, h: 25 },
     description: 'Public and private chat with reactions, edits and pins.'
@@ -160,7 +160,7 @@ export const POD_CATALOG: Record<PodType, PodMeta> = {
   meeting: {
     type: 'meeting',
     title: 'Meeting',
-    icon: 'i-lucide-calendar-clock',
+    icon: 'i-solar-calendar-linear',
     defaults: { w: 40, h: 60 },
     min: { w: 22, h: 25 },
     description: 'Meeting details, agenda, room options and activity log.'

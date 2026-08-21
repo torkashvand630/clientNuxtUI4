@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { DropdownMenuItem } from '@nuxt/ui'
-import { HugeiconsIcon, type IconArray } from '@hugeicons/vue'
-import { hugeIcon } from '@/ui/icons'
 import ToolButton from './ToolButton.vue'
 import type { PeerPresence } from '@/room/simpleWb/types'
 import type { TransportState } from '@/room/simpleWb/core/transport'
@@ -52,33 +50,33 @@ const emit = defineEmits<{
  * draws the separators between them — which is what the old PrimeVue
  * `{ separator: true }` entries used to do.
  *
- * Icons are HugeIcons data wrapped by `hugeIcon()` so they can be handed to the
+ * Icons are HugeIcons data wrapped by `` so they can be handed to the
  * `icon` prop directly (Nuxt UI renders any component given there).
  */
 const fileItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Export as PNG',
-      icon: hugeIcon(ExportImageIcon),
+      icon: ExportImageIcon,
       onSelect: () => emit('exportPng')
     },
     {
       label: 'Export as JSON',
-      icon: hugeIcon(ExportJsonIcon),
+      icon: ExportJsonIcon,
       onSelect: () => emit('exportJson')
     }
   ],
   [
     {
       label: 'Import from JSON…',
-      icon: hugeIcon(ImportIcon),
+      icon: ImportIcon,
       onSelect: () => emit('import')
     }
   ],
   [
     {
       label: 'Clear board',
-      icon: hugeIcon(DeleteIcon),
+      icon: DeleteIcon,
       disabled: props.objectCount === 0,
       onSelect: () => emit('clear')
     }
@@ -140,7 +138,7 @@ const redoTooltip = computed(() =>
     <div class="header-actions">
       <div class="action-group" role="group" aria-label="History">
         <ToolButton
-          :icon="UndoIcon as IconArray"
+          :icon="UndoIcon"
           label="Undo"
           :hint="undoTooltip"
           shortcut="Ctrl+Z"
@@ -148,7 +146,7 @@ const redoTooltip = computed(() =>
           @click="emit('undo')"
         />
         <ToolButton
-          :icon="RedoIcon as IconArray"
+          :icon="RedoIcon"
           label="Redo"
           :hint="redoTooltip"
           shortcut="Ctrl+Shift+Z"
@@ -161,14 +159,14 @@ const redoTooltip = computed(() =>
 
       <div class="action-group" role="group" aria-label="Selection">
         <ToolButton
-          :icon="DuplicateIcon as IconArray"
+          :icon="DuplicateIcon"
           label="Duplicate"
           shortcut="Ctrl+D"
           :disabled="selectionCount === 0"
           @click="emit('duplicate')"
         />
         <ToolButton
-          :icon="DeleteIcon as IconArray"
+          :icon="DeleteIcon"
           label="Delete"
           shortcut="Del"
           :disabled="selectionCount === 0"
@@ -202,7 +200,7 @@ const redoTooltip = computed(() =>
         :content="{ side: 'bottom' }"
       >
         <div class="peers" :class="{ 'is-offline': !syncSupported }">
-          <HugeiconsIcon :icon="PeersIcon as IconArray" :size="16" :stroke-width="1.8" />
+          <UIcon :name="PeersIcon" class="size-[16px]" />
           <ul class="peer-list">
             <li
               v-for="person in roster.slice(0, 5)"
@@ -223,7 +221,7 @@ const redoTooltip = computed(() =>
       <span class="header-divider" aria-hidden="true" />
 
       <ToolButton
-        :icon="(theme === 'dark' ? SunIcon : MoonIcon) as IconArray"
+        :icon="(theme === 'dark' ? SunIcon : MoonIcon)"
         label="Toggle colour mode"
         :hint="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
         shortcut="Shift+D"
@@ -244,7 +242,7 @@ const redoTooltip = computed(() =>
           aria-haspopup="true"
           aria-label="File"
         >
-          <HugeiconsIcon :icon="ExportJsonIcon as IconArray" :size="16" :stroke-width="1.8" />
+          <UIcon :name="ExportJsonIcon" class="size-[16px]" />
           <span>File</span>
         </UButton>
       </UDropdownMenu>

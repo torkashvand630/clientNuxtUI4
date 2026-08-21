@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { IconArray } from '@hugeicons/vue'
-import { HugeiconsIcon } from '@hugeicons/vue'
 import ToolButton from './ToolButton.vue'
 import type { LayerAction, LayerState } from '@/room/simpleWb/types'
 import {
@@ -23,28 +21,28 @@ const emit = defineEmits<{ move: [LayerAction] }>()
 const buttons = computed(() => [
   {
     action: 'front' as LayerAction,
-    icon: BringToFrontIcon as IconArray,
+    icon:BringToFrontIcon,
     label: 'Bring to front',
     shortcut: 'Ctrl+Shift+]',
     disabled: !props.layers.canRaise
   },
   {
     action: 'forward' as LayerAction,
-    icon: BringForwardIcon as IconArray,
+    icon:BringForwardIcon,
     label: 'Bring forward',
     shortcut: 'Ctrl+]',
     disabled: !props.layers.canRaise
   },
   {
     action: 'backward' as LayerAction,
-    icon: SendBackwardIcon as IconArray,
+    icon:SendBackwardIcon,
     label: 'Send backward',
     shortcut: 'Ctrl+[',
     disabled: !props.layers.canLower
   },
   {
     action: 'back' as LayerAction,
-    icon: SendToBackIcon as IconArray,
+    icon:SendToBackIcon,
     label: 'Send to back',
     shortcut: 'Ctrl+Shift+[',
     disabled: !props.layers.canLower
@@ -60,7 +58,7 @@ const positionText = computed(() =>
 <template>
   <section class="layerbar surface-panel" aria-label="Layer order">
 <!--    <header class="layerbar-head">-->
-<!--      <HugeiconsIcon :icon="LayersIcon as IconArray" :size="15" :stroke-width="1.8" />-->
+<!--      <UIcon :name="LayersIcon" class="size-[15px]" />-->
 <!--      <h2 class="layerbar-title">-->
 <!--        Layer <span class="layerbar-position" data-testid="layer-position">{{ positionText }}</span>-->
 <!--      </h2>-->
